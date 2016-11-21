@@ -51,6 +51,10 @@ $Console->print('Critical error!',1);
 
 Return CA UIM formatted date!
 
+#### cleanDirectory(path: string,maxAge: number) 
+
+maxAge is second.
+
 #### finalTime(timer: timer) 
 
 Echo final time
