@@ -5,4 +5,6 @@ Welcome to the perluim wiki!
 
 [ROBOT API](https://github.com/fraxken/perluim/wiki/Robot)
 
+[LOG API](https://github.com/fraxken/perluim/wiki/Log)
+
 [Alarms API](https://github.com/fraxken/perluim/wiki/alarms)
