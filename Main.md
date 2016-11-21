@@ -4,9 +4,31 @@
 
 #### setLog(log)
 
+Apply perluim::log Object to the main class.
+
+```perl
+main->setLog($Console)
+```
+
 #### setAuthentification(login: string,password: string)
 
+Set authentification for HTTP method (UMP).
+
 #### HTTP(method: string,url: string) 
+
+> Dont forget to do main->setAuthentification('login','password');
+
+**Exemple from my script alarms_management :** 
+```perl
+my $HTTP_Res = main->HTTP("GET","$UMP_Pool->{active}/rest/alarms");
+if($HTTP_Res->{"_rc"} == 200) {
+    my $HASH_UMP_Alarms = JSON->new->utf8(1)->decode( $HTTP_Res->decoded_content );
+    my @ARR_Alarms = ();
+    foreach my $alarm ( @{ $HASH_UMP_Alarms->{"alarm"} } ) {
+        push(@ARR_Alarms,new perluim::alarms($alarm));
+    }
+}
+```
 
 #### getLocalRobot() 
 
