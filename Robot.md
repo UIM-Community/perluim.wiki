@@ -11,6 +11,8 @@ $robot->getInfo();
 print $robot{hubname}."\n";
 ```
 
+---
+
 #### getLocalInfo()
 
 > Execute get_info callback with nimRequest and add all field to the robot.
@@ -19,6 +21,8 @@ print $robot{hubname}."\n";
 $robot->getLocalInfo();
 print $robot{hubname}."\n";
 ```
+
+---
 
 #### getHub() 
 
@@ -29,13 +33,19 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### getLocalHub()
 
 ```perl
 robot->getLocalHub();
 ```
 
+---
+
 #### getPackages() : array 
+
+Get installed packages on the robot.
 
 ```perl
 my ($RC,Packages) = robot->getPackages();
@@ -44,11 +54,17 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### getLocalPackages() : array 
 
 Same as getPackages() but with nimRequest 
 
+---
+
 #### getArrayProbes() : array 
+
+Get installed probes on the robot.
 
 ```perl
 my ($RC,@Probes) = robot->getArrayProbes();
@@ -56,6 +72,8 @@ if($RC == NIME_OK) {
    # ...
 }
 ```
+
+---
 
 #### probeConfig_set(probeName: string,section: string,key: string,value: string)
 
@@ -65,6 +83,8 @@ if($RC == NIME_OK) {
    # ...
 }
 ```
+
+---
 
 #### probeConfig_get(probeName: string,var?: string)
 
@@ -88,6 +108,8 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### probeExist(probeName: string) : NIMRC
 
 ```perl 
@@ -98,6 +120,8 @@ if($RC == NIME_OK) {
     }
 }
 ```
+
+---
 
 #### probeRestart(probeName: string) : NIMRC
 #### probeDeactivate(probeName: string) : NIMRC
