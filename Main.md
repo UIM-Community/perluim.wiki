@@ -125,15 +125,6 @@ if($RC == NIME_OK) {
 }
 ```
 
-#### probeList(probeName: string) 
-
-```perl
-my ($RC,$ProbeList) = main->probeList('cdm'); 
-if($RC == NIME_OK) {
-    $ProbeList->{cdm}
-}
-```
-
 #### doSleep(nTime: number)
 
 Sleep the script for 'nTime'.
