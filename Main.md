@@ -95,9 +95,11 @@ Return a date like this `20161121_181718`
 Get robotslist from the hub where the script is launched.
 
 ```perl
-my @Robots = main->getLocalArrayRobots(3);
-if(scalar @Robots > 0) {
-    # ...
+my ($RC,@Robots) = main->getLocalArrayRobots(3);
+if($RC == NIME_OK) {
+    foreach my $Robot (@Robots) {
+
+    }
 }
 ```
 
