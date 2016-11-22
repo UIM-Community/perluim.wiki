@@ -17,28 +17,29 @@ $Console->copyTo('output');
 $Console->close();
 ```
 
-# State 
+# Loglevel
 
-```perl
-our %WarnState = (
-	0 => "[CRITICAL]",
-	1 => "[ERROR]   ",
-	2 => "[WARNING] ",
-	3 => "[INFO]    ",
-	4 => "[DEBUG]   ",
-	5 => "          "
-);
-```
+| Level | Header |
+| --- | --- | 
+| 0 | Critical |
+| 1 | Error |
+| 2 | Warning |
+| 3 | Info |
+| 4 | Debug |
+| 5 | Empty |
 
 # API 
 
 #### setLevel(level: number) 
 
 Reconfigure / set loglevel 
+```perl
+$Console->setLevel($CFG->{setup}->{loglevel});
+```
 
 #### close()
 
-Close logfile
+Close logfile.
 
 #### print(message: string,level: number)
 
@@ -51,14 +52,36 @@ $Console->print('Critical error!',1);
 
 Return CA UIM formatted date!
 
+Exemple : `Nov 22 09:58:06`
+
 #### cleanDirectory(path: string,maxAge: number) 
 
-maxAge is second.
+Clean directories when the time is outdated. 
+
+> maxAge is second
+
+```perl 
+$Console->cleanDirectory('output',4000); 
+```
 
 #### finalTime(timer: timer) 
 
-Echo final time
+Print the final execution time.
+
+```perl
+my $ScriptExecutionTime = time(); 
+# Script here 
+$Console->finalTime($ScriptExecutionTime);
+```
+
+return something like that `Final execution time = 0.00 second(s) [0.00 minutes]!`
 
 #### copyTo(directoryPath: string) 
 
 Copy the logfile to a another destination !
+
+```perl
+my $ExecutionDate = $SDK->getDate();
+$SDK->createDirectory("output/$ExecutionDate");
+$Console->copyTo("output/$ExecutionDate");
+```
