@@ -57,6 +57,37 @@ if($RC == NIME_OK) {
 }
 ```
 
+#### probeConfig_set(probeName: string,section: string,key: string,value: string)
+
+```perl
+my $RC = robot->probeConfig_set('cdm','setup','loglevel','2');
+if($RC == NIME_OK) {
+   # ...
+}
+```
+
+#### probeConfig_get(probeName: string,var?: string)
+
+> If you enter var argument, the method return only value. Else it return a hash value.
+
+```perl
+my ($RC,$loglevel) = robot->probeConfig_get('cdm','setup/loglevel');
+if($RC == NIME_OK) {
+   $Console->print("$loglevel");
+}
+```
+
+**Exemple 2 with hash value** 
+
+```perl
+my ($RC,$Hash) = robot->probeConfig_get('cdm');
+if($RC == NIME_OK) {
+   foreach my $key (keys %{ $Hash }) {
+       $Console->print("$key => $Hash->{$key}");
+   }
+}
+```
+
 #### probeExist(probeName: string) : NIMRC
 
 ```perl 
