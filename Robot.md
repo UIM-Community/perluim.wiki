@@ -22,7 +22,12 @@ print $robot{hubname}."\n";
 
 #### getHub() 
 
-> Not implemented 
+```perl
+my ($RC,$Hub) = robot->getHub();
+if($RC == NIME_OK) {
+    # Exploit $hub as ref Hash.
+}
+```
 
 #### getLocalHub()
 
