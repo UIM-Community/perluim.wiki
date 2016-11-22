@@ -128,7 +128,7 @@ if($RC == NIME_OK) {
 #### probeList(probeName: string) 
 
 ```perl
-my ($RC,$ProbeList) = hub->probeList('cdm'); 
+my ($RC,$ProbeList) = main->probeList('cdm'); 
 if($RC == NIME_OK) {
     $ProbeList->{cdm}
 }
