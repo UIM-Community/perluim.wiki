@@ -61,7 +61,7 @@ if($RC == NIME_OK) {
 #### getArrayHubs()
 
 ```perl
-my @Hubs = main->getArrayHubs();
+my ($RC,@Hubs) = main->getArrayHubs();
 foreach my $hub (@Hubs) {
     # ...
 }
@@ -70,7 +70,7 @@ foreach my $hub (@Hubs) {
 #### getHashHubs() 
 
 ```perl 
-my %Hubs = main->getHashHubs();
+my ($RC,%Hubs) = main->getHashHubs();
 foreach my $hub (values %Hubs) {
     print $hub->{name}."\n";
 }
@@ -86,9 +86,31 @@ main->createDirectory('ouput/test');
 
 Return a date like this `20161121_181718`
 
-#### getHashRobots(hubname: string,hubserver: string)
+#### getHashRobots(hubname: string,hubserver: string) : (NIMRC,HASH)
 
-#### getArrayRobots(hubname: string,hubserver: string)
+Get robots hash from a specific hub.
+
+```perl
+my ($RC,%Robots) = main->getHashRobots('SuperHub','sy5dvv0854');
+if($RC == NIME_OK) {
+    foreach my $Robot (values %Robots) {
+
+    }
+}
+```
+
+#### getArrayRobots(hubname: string,hubserver: string) : (NIMRC,ARRAY)
+
+Get robots array from a specific hub.
+
+```perl
+my ($RC,@Robots) = main->getHashRobots('SuperHub','sy5dvv0854');
+if($RC == NIME_OK) {
+    foreach my $Robot (@Robots) {
+
+    }
+}
+```
 
 #### getLocalArrayRobots(retry: number)
 
@@ -106,3 +128,7 @@ if($RC == NIME_OK) {
 #### doSleep(nTime: number)
 
 Sleep the script for 'nTime'.
+
+```perl
+main->doSleep(10); # Equal to 10 secondes
+```
