@@ -33,8 +33,8 @@ robot->getLocalHub();
 #### getPackages() : array 
 
 ```perl
-my @Packages = robot->getPackages();
-if(scalar @Packages > 0) {
+my ($RC,Packages) = robot->getPackages();
+if($RC == NIME_OK) {
    # ...
 }
 ```
