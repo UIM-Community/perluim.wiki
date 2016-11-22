@@ -5,3 +5,4 @@
 - [Probe API](https://github.com/fraxken/perluim/wiki/Probe)
 - [Alarms API](https://github.com/fraxken/perluim/wiki/alarms)
 - [UMP API](https://github.com/fraxken/perluim/wiki/UMP)
+- [Nimdate API](https://github.com/fraxken/perluim/wiki/Nimdate)
