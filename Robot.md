@@ -52,6 +52,17 @@ if($RC == NIME_OK) {
 }
 ```
 
+#### probeExist(probeName: string) : NIMRC
+
+```perl 
+my ($RC,$HashProbe) = robot->probeExist('Checkconfig');
+if($RC == NIME_OK) {
+    foreach my $key (keys %{ $HashProbe }) {
+        $Console->print("$key => $HashProbe->{$key}");
+    }
+}
+```
+
 #### probeRestart(probeName: string) : NIMRC
 #### probeDeactivate(probeName: string) : NIMRC
 #### probeActivate(probeName: string) : NIMRC 
