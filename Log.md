@@ -45,7 +45,7 @@ Close logfile.
 
 ```perl
 $Console->print('Hello world!',3);
-$Console->print('Critical error!',1);
+$Console->print('Critical error!',0);
 ```
 
 #### dateLog() 
