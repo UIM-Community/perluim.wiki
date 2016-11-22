@@ -102,6 +102,15 @@ if($RC == NIME_OK) {
 }
 ```
 
+#### probeList(probeName: string) 
+
+```perl
+my ($RC,$ProbeList) = hub->probeList('cdm'); 
+if($RC == NIME_OK) {
+    $ProbeList->{cdm}
+}
+```
+
 #### probeVerify(probeName: string): NIMRC
 
 Probe_verify callback from controller.
