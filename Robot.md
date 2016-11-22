@@ -110,6 +110,19 @@ if($RC == NIME_OK) {
 
 ---
 
+#### getRobotCFG(filepath: string) : NIMRC 
+
+> The file is saved with format : robot_$self->{name}_.cfg
+
+```perl 
+my $RC = robot->getRobotCFG('output/$ExecutionDate');
+if($RC == NIME_OK) {
+    # Do actions here on robot.cfg 
+}
+```
+
+---
+
 #### probeExist(probeName: string) : NIMRC
 
 ```perl 
