@@ -146,3 +146,27 @@ if($RC == NIME_OK) {
     # ...
 }
 ```
+
+--- 
+
+#### updateOrigin(value) : NIMRC
+#### updateDomain(value) : NIMRC
+#### updateUsertag2(value) : NIMRC
+#### updateSecondary(domain,hubname,hubrobot_name) : NIMRC
+
+---
+
+#### setMaintenance(state: 'actif' | 'inactif') 
+
+```perl
+my $rc = robot->setMaintenace('actif',31536000); # => 1 month 
+if($rc == NIME_OK) {
+    # ...
+}
+```
+
+--- 
+
+#### moveRobot(domain,source_hubname,source_robot,primary_hub,primary_servername,secondary_hub,secondary_servername) : NIMRC
+
+> Warning moveRobot is executed in two callbacks 
