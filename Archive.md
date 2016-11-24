@@ -1,5 +1,7 @@
 # Archive 
 
+Archive use automated_deployment_engine. This class is not compatible for Distsrv probe.
+
 ## API
 
 #### getPackages(name?: string,version?: string): (NIMRC,array)
