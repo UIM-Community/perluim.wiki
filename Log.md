@@ -6,7 +6,7 @@ use perluim::main;
 
 my $time = time();
 my $Console;
-$Console = new perluim::log('test_probe.log',3);
+$Console = new perluim::log('test_probe.log',3,80000,'no');
 $Console->print('test_probe started!',3);
 
 # Do the job here !
@@ -29,6 +29,8 @@ $Console->close();
 | 5 | Empty |
 
 # API 
+
+#### constructor(logpath,loglevel,logsize,rewriteLog)
 
 #### setLevel(level: number) 
 
