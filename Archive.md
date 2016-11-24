@@ -31,7 +31,7 @@ if($RC == NIME_OK) {
 Delete a package from archive.
 
 ```perl
-my $rc = hub->deletePackage('name','version');
+my $rc = hub->deletePackage(pkg);
 if($RC == NIME_OK) {
     # ...
 }
