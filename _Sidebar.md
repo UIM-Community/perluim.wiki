@@ -7,3 +7,4 @@
 - [UMP API](https://github.com/fraxken/perluim/wiki/UMP)
 - [Nimdate API](https://github.com/fraxken/perluim/wiki/Nimdate)
 - [File API](https://github.com/fraxken/perluim/wiki/File)
+- [Archive API](https://github.com/fraxken/perluim/wiki/Archive)
