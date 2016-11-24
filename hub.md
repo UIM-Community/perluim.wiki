@@ -24,6 +24,10 @@ if($RC == NIME_OK) {
 }
 ```
 
+#### archive() : archive 
+
+Return archive class
+
 #### removeRobot(robotname: string) : NIMRC 
 
 Unsubsribe robot from a hub. 
