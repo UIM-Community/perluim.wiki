@@ -17,6 +17,7 @@ You need the CA UIM PerlSDK installed on the hub. Each script have to be runned 
 - **MAIN API** [HERE](https://github.com/fraxken/perluim/wiki/Main)
 - **HUB API =>** [HERE](https://github.com/fraxken/perluim/wiki/hub)
 - **ROBOT API =>** [HERE](https://github.com/fraxken/perluim/wiki/Robot)
+- **ARCHIVE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Archive)
 - **LOG API =>** [HERE](https://github.com/fraxken/perluim/wiki/Log)
 - **PROBE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Probe)
 - **ALARMS API =>** [HERE](https://github.com/fraxken/perluim/wiki/alarms)
