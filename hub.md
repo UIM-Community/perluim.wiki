@@ -37,7 +37,7 @@ if($RC == NIME_OK) {
 
 #### getRobots(robotname?: string): (NIMRC,PDS)
 
-Get all robots or only one by putting the name at first argument.
+Get all robots or only one by putting the name at first argument. (As HASH)
 
 ```perl
 my ($RC,$PDS) = hub->getRobots();
