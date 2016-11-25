@@ -82,6 +82,48 @@ if($RC == NIME_OK) {
 }
 ```
 
+#### tunnelsList(): NIMRC,Tunnels
+
+```perl
+my ($RC,@Tunnels) = hub->tunnelsList();
+if($RC == NIME_OK) {
+    foreach(@Tunnels) {
+        $Console->print($_->{id});
+    }
+}
+```
+
+#### queueState(queueName,state): NIMRC
+
+Active or deactive a queue (with 1 or 0 as state argument).
+
+```perl
+my $RC = hub->queueState('HUB_QUEUE_1',1); 
+if($RC == NIME_OK) {
+    # ...
+}
+```
+
+#### queueDelete(queueName): NIMRC
+
+```perl
+my $RC = hub->queueDelete('HUB_QUEUE_1'); 
+if($RC == NIME_OK) {
+    $Console->print("Queue deleted successfully");
+}
+```
+
+#### queueList(): NIMRC,queues
+
+```perl
+my ($RC,@Queues) = hub->queueList();
+if($RC == NIME_OK) {
+    foreach(@Queues) {
+        $Console->print($_->{subject});
+    }
+}
+```
+
 #### probeVerify(probeName: string): NIMRC
 
 Probe_verify callback from controller.
