@@ -156,7 +156,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### setMaintenance(state: 'actif' | 'inactif') 
+#### setMaintenance(state: 'actif' | 'inactif',time?: number) 
 
 ```perl
 my $rc = robot->setMaintenace('actif',31536000); # => 1 month 
