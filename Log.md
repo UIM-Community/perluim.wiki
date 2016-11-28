@@ -14,7 +14,6 @@ $Console->print('test_probe started!',3);
 # Close the log!
 $Console->finalTime($time);
 $Console->copyTo('output');
-$Console->close();
 ```
 
 # Loglevel
@@ -80,7 +79,9 @@ return something like that `Final execution time = 0.00 second(s) [0.00 minutes]
 
 #### copyTo(directoryPath: string) 
 
-Copy the logfile to a another destination !
+Copy the logfile to a another destination ! 
+
+> Warning copyTo method close the log file.
 
 ```perl
 my $ExecutionDate = $SDK->getDate();
