@@ -25,5 +25,6 @@ You need the CA UIM PerlSDK installed on the hub. Each script have to be runned 
 - **NIMDATE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Nimdate)
 - **FILE API =>** [HERE](https://github.com/fraxken/perluim/wiki/File)
 - **ALARMSMANAGER API =>** [HERE](https://github.com/fraxken/perluim/wiki/Alarmsmanager)
+- **UTILS API =>** [HERE](https://github.com/fraxken/perluim/wiki/Utils)
 
 Other objets does'nt have proper method (just ready-only object).
