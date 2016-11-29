@@ -8,8 +8,8 @@ This class has been created to manage alarms from configuration file.
 my $CFG = Nimbus::CFG->new("myprobe.cfg");
 
 my $alarm_manager
-$alarm_manager = new perluim::alarmsmanager(\$CFG->{messages});
-$alarm_manager->call('lost_contact');
+$alarm_manager = new perluim::alarmsmanager($CFG,"messages");
+$alarm_manager->call('lost_contact',{ var1 => 'xd' });
 my ($RC,$alarmid) = $alarm_manager->call('critical_alarm');
 if($RC) {
     $Console->print($alarmid);
@@ -22,6 +22,33 @@ $alarm_lostcontact->call();
 
 ## API 
 
-#### call(alarmName: string,message?: string) : BOOLEAN
+#### call(alarmName: string,hashVariables?: hash) : BOOLEAN
+
+**CFG (pds)**
+```xml
+<messages>
+    <callback_fail>
+        message = Callback $callback failed for $probe on hub $hubname
+        i18n_token = test
+        severity = 2
+        subsystem = test
+    </callback_fail>
+</messages>
+```
+
+**Script call**
+```perl
+my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
+$alarm_manager->call('callback_fail',{ callback => "test", probe => 'cdm', hubname=> 'GLNMS-PHUB'});
+```
+
+Return (alarm)
+> Callback test failed for cdm on hub GLNMS-PHUB
 
 #### get(alarmName: string)
+
+```perl
+my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
+my $callback_fail = $alarm_manager->get('callback_fail');
+$callback_fail->call({ callback => "test", probe => 'cdm', hubname=> 'GLNMS-PHUB'});
+```
