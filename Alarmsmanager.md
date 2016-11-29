@@ -21,7 +21,7 @@ $alarm_lostcontact->call();
 
 #### call(alarmName: string,hashVariables?: hash) : BOOLEAN,AlarmID
 
-**CFG (pds)**
+PDS : 
 ```xml
 <messages>
     <callback_fail>
@@ -33,19 +33,29 @@ $alarm_lostcontact->call();
 </messages>
 ```
 
-**Script call**
+Script (main)
 ```perl
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
-$alarm_manager->call('callback_fail',{ callback => "test", probe => 'cdm', hubname=> 'GLNMS-PHUB'});
+$alarm_manager->call('callback_fail',{ 
+    callback => "test", 
+    probe => 'cdm', 
+    hubname=> 'GLNMS-PHUB'
+});
 ```
 
 Return (alarm)
 > Callback test failed for cdm on hub GLNMS-PHUB
+
+---
 
 #### get(alarmName: string) : BOOLEAN,AlarmID
 
 ```perl
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
 my $callback_fail = $alarm_manager->get('callback_fail');
-$callback_fail->call({ callback => "test", probe => 'cdm', hubname=> 'GLNMS-PHUB'});
+$callback_fail->call({ 
+    callback => "test", 
+    probe => 'cdm', 
+    hubname=> 'GLNMS-PHUB'
+});
 ```
