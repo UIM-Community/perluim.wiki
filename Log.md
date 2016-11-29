@@ -38,9 +38,13 @@ Reconfigure / set loglevel
 $Console->setLevel($CFG->{setup}->{loglevel});
 ```
 
+---
+
 #### close()
 
 Close logfile.
+
+---
 
 #### print(message: string,level: number)
 
@@ -49,11 +53,15 @@ $Console->print('Hello world!',3);
 $Console->print('Critical error!',0);
 ```
 
+---
+
 #### dateLog() 
 
 Return CA UIM formatted date!
 
 Exemple : `Nov 22 09:58:06`
+
+---
 
 #### cleanDirectory(path: string,maxAge: number) 
 
@@ -64,6 +72,8 @@ Clean directories when the time is outdated.
 ```perl 
 $Console->cleanDirectory('output',4000); 
 ```
+
+---
 
 #### finalTime(timer: timer) 
 
@@ -77,6 +87,8 @@ $Console->finalTime($ScriptExecutionTime);
 
 return something like that `Final execution time = 0.00 second(s) [0.00 minutes]!`
 
+---
+
 #### copyTo(directoryPath: string) 
 
 Copy the logfile to a another destination ! 
@@ -88,3 +100,5 @@ my $ExecutionDate = $SDK->getDate();
 $SDK->createDirectory("output/$ExecutionDate");
 $Console->copyTo("output/$ExecutionDate");
 ```
+
+---
