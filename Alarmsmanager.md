@@ -1,14 +1,11 @@
 # Alarmsmanager
 
-This class has been created to manage alarms from configuration file.
-
-> Dev stage :  Add a way to put variable into message!
+This class has been created to manage alarms from configuration file. You have just to call the alarm by the name and put all variables you need.
 
 ```perl
 my $CFG = Nimbus::CFG->new("myprobe.cfg");
 
-my $alarm_manager
-$alarm_manager = new perluim::alarmsmanager($CFG,"messages");
+my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
 $alarm_manager->call('lost_contact',{ var1 => 'xd' });
 my ($RC,$alarmid) = $alarm_manager->call('critical_alarm');
 if($RC) {
@@ -22,7 +19,7 @@ $alarm_lostcontact->call();
 
 ## API 
 
-#### call(alarmName: string,hashVariables?: hash) : BOOLEAN
+#### call(alarmName: string,hashVariables?: hash) : BOOLEAN,AlarmID
 
 **CFG (pds)**
 ```xml
@@ -45,7 +42,7 @@ $alarm_manager->call('callback_fail',{ callback => "test", probe => 'cdm', hubna
 Return (alarm)
 > Callback test failed for cdm on hub GLNMS-PHUB
 
-#### get(alarmName: string)
+#### get(alarmName: string) : BOOLEAN,AlarmID
 
 ```perl
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
