@@ -8,6 +8,8 @@ Set of usefull methods.
 
 Return date (now). 
 
+---
+
 #### getTerminalInput() 
 
 Ask for terminal input (and return the string value).
@@ -19,6 +21,8 @@ if($input eq "yes") {
 }
 ```
 
+---
+
 #### minIndex() 
 
 Return the lower index of ref Array. 
@@ -28,3 +32,5 @@ my @Arr = (1,5,8,3,10);
 my $lowerIndex = perluim::utils::minIndex(\@Arr); 
 print "$lowerIndex\n"; # Return 1
 ``` 
+
+---
