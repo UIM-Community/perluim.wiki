@@ -8,7 +8,7 @@ my $CFG = Nimbus::CFG->new("myprobe.cfg");
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
 $alarm_manager->call('lost_contact',{ var1 => 'xd' });
 my ($RC,$alarmid) = $alarm_manager->call('critical_alarm');
-if($RC) {
+if($RC == NIME_OK) {
     $Console->print($alarmid);
 }
 
