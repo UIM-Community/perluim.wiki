@@ -13,6 +13,8 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### getEnv(variable?: string) : NIMRC,HASH
 
 Execute the callback "get_environment" from controller probe.
@@ -24,9 +26,13 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### archive() : archive 
 
 Return archive class
+
+---
 
 #### removeRobot(robotname: string) : NIMRC 
 
@@ -34,6 +40,32 @@ Unsubsribe robot from a hub.
 
 ```perl
 my $RC = hub->removeRobot('test_robot');
+if($RC == NIME_OK) {
+    # ...
+}
+```
+
+---
+
+#### getRobots(robotname?: string): (NIMRC,PDS)
+
+Get all robots or only one by putting the name at first argument. (As HASH)
+
+```perl
+my ($RC,$PDS) = hub->getRobots();
+if($RC == NIME_OK) {
+    # ...
+}
+```
+
+---
+
+#### getArrayRobots() : array 
+
+Get all robots in a array.
+
+```perl
+my ($RC,@Robots) = hub->getArrayRobots();
 if($RC == NIME_OK) {
     # ...
 }
@@ -50,28 +82,11 @@ if($RC == NIME_OK) {
 }
 ```
 
-#### getArrayRobots() : array 
+#### getlocalRobots() : (NIMRC,hash)
 
-Get all robots in a array.
+Same as getArrayRobots but with nimrequest.
 
-```perl
-my ($RC,@Robots) = hub->getArrayRobots();
-if($RC == NIME_OK) {
-    # ...
-}
-```
-
-#### getHashRobots() : (NIMRC,hash)
-
-Get all robots in a hash (Key equal robotName, value equal robot class).
-
-```perl
-my ($RC,%Robots) = hub->getHashRobots();
-if($RC == NIME_OK) {
-    foreach my $robotName (keys %Robots) {
-    }
-}
-```
+---
 
 #### probeList(probeName: string) 
 
@@ -81,6 +96,14 @@ if($RC == NIME_OK) {
     $ProbeList->{cdm}
 }
 ```
+
+---
+
+#### local_probeList(probeName: string) 
+
+Same ad probeList but with nimRequest.
+
+---
 
 #### tunnelsList(): NIMRC,Tunnels
 
@@ -93,6 +116,8 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### queueState(queueName,state): NIMRC
 
 Active or deactive a queue (with 1 or 0 as state argument).
@@ -104,6 +129,8 @@ if($RC == NIME_OK) {
 }
 ```
 
+---
+
 #### queueDelete(queueName): NIMRC
 
 ```perl
@@ -112,6 +139,8 @@ if($RC == NIME_OK) {
     $Console->print("Queue deleted successfully");
 }
 ```
+
+---
 
 #### queueList(): NIMRC,queues
 
@@ -123,6 +152,8 @@ if($RC == NIME_OK) {
     }
 }
 ```
+
+---
 
 #### probeVerify(probeName: string): NIMRC
 
