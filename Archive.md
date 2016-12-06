@@ -1,15 +1,22 @@
 # Archive 
 
-Archive use automated_deployment_engine. This class is not compatible for Distsrv probe.
+Archive use automated_deployment_engine default callbacks. This class is now compatible with distsrv if you configure `cb_support` is set to "distsrv"
+
+Retrieve archive from hub class.
+
+```perl
+my $archive = hub->archive();
+$archive->{cb_support} = "distsrv" # Configure for distsrv !
+```
 
 ## API
 
-#### getPackages(name?: string,version?: string): (NIMRC,array)
+#### getPackages(name?: string,version?: string,distsrv?: boolean): (NIMRC,array)
 
 Get all archive packages from a hub.
 
 ```perl 
-my ($RC,@Packages) = hub->getArchivePackages();
+my ($RC,@Packages) = archive->getPackages();
 if($RC == NIME_OK) {
     # ...
 }
@@ -20,7 +27,7 @@ if($RC == NIME_OK) {
 Add synchronisation rule to the ADE.
 
 ```perl
-my $RC = hub->ade_addPackageSyncRule(pkg);
+my $RC = archive->ade_addPackageSyncRule(pkg);
 if($RC == NIME_OK) {
     # ...
 }
@@ -31,7 +38,7 @@ if($RC == NIME_OK) {
 Delete a package from archive.
 
 ```perl
-my $rc = hub->deletePackage(pkg);
+my $rc = archive->deletePackage(pkg);
 if($RC == NIME_OK) {
     # ...
 }
