@@ -149,6 +149,19 @@ if($RC == NIME_OK) {
 
 --- 
 
+#### removeProbe(packageName: string,probeName: string) : NIMRC 
+
+> Unstable method 
+
+```perl
+my $rc = robot->removeProbe('package','probe');
+if($RC == NIME_OK) {
+    # ...
+}
+```
+
+--- 
+
 #### updateOrigin(value) : NIMRC
 #### updateDomain(value) : NIMRC
 #### updateUsertag2(value) : NIMRC
