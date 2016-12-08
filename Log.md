@@ -29,6 +29,7 @@ $Console->copyTo('output');
 | 3 | Info |
 | 4 | Debug |
 | 5 | Empty |
+| 6 | Success |
 
 # API 
 
