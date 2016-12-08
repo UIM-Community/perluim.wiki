@@ -5,6 +5,7 @@ my $CFG = Nimbus::CFG->new("test_probe.cfg");
 my @ARR_UMP         = split(",",$CFG->{"ump"}->{"servers"});
 my $UMP_Pool        = new perluim::ump(@ARR_UMP);
 
+$UMP_Pool->checkPool("rest_user","rest_password");
 if(not $UMP_Pool->isConnected()) {
     $Console->print("Unable to connect on one of the configuration ump in the pool!",1);
     $Console->close();
