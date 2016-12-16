@@ -1,8 +1,14 @@
 # Robot API
 
-# API
+## Variables 
 
-#### getInfo()
+## Constructor 
+
+Robot object take a PDS argument. 
+
+## API
+
+### getInfo()
 
 > Execute get_info callback and add all field to the robot.
 
@@ -13,7 +19,7 @@ print $robot{hubname}."\n";
 
 ---
 
-#### getLocalInfo()
+### getLocalInfo()
 
 > Execute get_info callback with nimRequest and add all field to the robot.
 
@@ -24,7 +30,7 @@ print $robot{hubname}."\n";
 
 ---
 
-#### getHub() 
+### getHub() 
 
 ```perl
 my ($RC,$Hub) = robot->getHub();
@@ -35,7 +41,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getLocalHub()
+### getLocalHub()
 
 ```perl
 robot->getLocalHub();
@@ -43,7 +49,7 @@ robot->getLocalHub();
 
 ---
 
-#### getPackages() : array 
+### getPackages() : array 
 
 Get installed packages on the robot.
 
@@ -56,13 +62,13 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getLocalPackages() : array 
+### getLocalPackages() : array 
 
 Same as getPackages() but with nimRequest 
 
 ---
 
-#### getArrayProbes() : array 
+### getArrayProbes() : array 
 
 Get installed probes on the robot.
 
@@ -75,7 +81,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### probeConfig_set(probeName: string,section: string,key: string,value: string)
+### probeConfig_set(probeName: string,section: string,key: string,value: string)
 
 ```perl
 my $RC = robot->probeConfig_set('cdm','setup','loglevel','2');
@@ -86,7 +92,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### probeConfig_get(probeName: string,var?: string)
+### probeConfig_get(probeName: string,var?: string)
 
 > If you enter var argument, the method return only value. Else it return a hash value.
 
@@ -110,7 +116,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getRobotCFG(filepath: string) : NIMRC 
+### getRobotCFG(filepath: string) : NIMRC 
 
 > The file is saved with format : robot_$self->{name}_.cfg
 
@@ -123,7 +129,7 @@ if($RC == NIME_OK) {
 
 ---
 
-#### probeExist(probeName: string) : NIMRC
+### probeExist(probeName: string) : NIMRC
 
 ```perl 
 my ($RC,$HashProbe) = robot->probeExist('Checkconfig');
@@ -136,9 +142,9 @@ if($RC == NIME_OK) {
 
 ---
 
-#### probeRestart(probeName: string) : NIMRC
-#### probeDeactivate(probeName: string) : NIMRC
-#### probeActivate(probeName: string) : NIMRC 
+### probeRestart(probeName: string) : NIMRC
+### probeDeactivate(probeName: string) : NIMRC
+### probeActivate(probeName: string) : NIMRC 
 
 ```perl
 my $rc = robot->probeRestart('logmon');
@@ -149,7 +155,7 @@ if($RC == NIME_OK) {
 
 --- 
 
-#### removeProbe(packageName: string,probeName: string) : NIMRC 
+### removeProbe(packageName: string,probeName: string) : NIMRC 
 
 > Unstable method 
 
@@ -162,14 +168,14 @@ if($RC == NIME_OK) {
 
 --- 
 
-#### updateOrigin(value) : NIMRC
-#### updateDomain(value) : NIMRC
-#### updateUsertag2(value) : NIMRC
-#### updateSecondary(domain,hubname,hubrobot_name) : NIMRC
+### updateOrigin(value) : NIMRC
+### updateDomain(value) : NIMRC
+### updateUsertag2(value) : NIMRC
+### updateSecondary(domain,hubname,hubrobot_name) : NIMRC
 
 ---
 
-#### setMaintenance(state: 'actif' | 'inactif',time?: number) 
+### setMaintenance(state: 'actif' | 'inactif',time?: number) 
 
 ```perl
 my $rc = robot->setMaintenace('actif',31536000); # => 1 month 
@@ -180,6 +186,6 @@ if($rc == NIME_OK) {
 
 --- 
 
-#### moveRobot(domain,source_hubname,source_robot,primary_hub,primary_servername,secondary_hub,secondary_servername) : NIMRC
+### moveRobot(domain,source_hubname,source_robot,primary_hub,primary_servername,secondary_hub,secondary_servername) : NIMRC
 
 > Warning moveRobot is executed in two callbacks 
