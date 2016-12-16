@@ -9,9 +9,26 @@ my $archive = hub->archive();
 $archive->{cb_support} = "distsrv" # Configure for distsrv !
 ```
 
+## Variables 
+
+| Name | Type |
+| --- | --- |
+| hub | hub |
+| cleanAddr | string |
+| cb_support | ade or distsrv |
+| robotname | string |
+| probePort | number |
+
+##### How to use variables
+
+```perl
+$Console->print($archive->{variableName});
+```
+
 ## API
 
-#### getPackages(name?: string,version?: string,distsrv?: boolean): (NIMRC,array)
+### (local_)getPackages(name?: string,version?: string,distsrv?: boolean)
+> Return NIMRC,Array of package
 
 Get all archive packages from a hub.
 
@@ -22,23 +39,29 @@ if($RC == NIME_OK) {
 }
 ```
 
-#### ade_addPackageSyncRule(pkg: package): NIMRC 
+---
+
+### (local_)ade_addPackageSyncRule(pkg: package)
+> Return NIMRC
 
 Add synchronisation rule to the ADE.
 
 ```perl
-my $RC = archive->ade_addPackageSyncRule(pkg);
+my $RC = $archive->ade_addPackageSyncRule(pkg);
 if($RC == NIME_OK) {
     # ...
 }
 ```
 
-#### deletePackage(pkg: package) : NIMRC
+---
+
+### (local_)deletePackage(pkg: package)
+> Return NIMRC
 
 Delete a package from archive.
 
 ```perl
-my $rc = archive->deletePackage(pkg);
+my $RC = $archive->deletePackage(pkg);
 if($RC == NIME_OK) {
     # ...
 }
