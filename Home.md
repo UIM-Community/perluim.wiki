@@ -31,7 +31,7 @@ You need the CA UIM PerlSDK installed on the hub. Each script have to be runned 
 
 Other objets does'nt have proper method (just ready-only object).
 
-## Exemples 
+## Starter guide
 
-## Open-source probes
+> Comming soon
 
