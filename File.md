@@ -1,6 +1,6 @@
 # File
 
-A little class "file" to load and save .txt files line by line.
+A little class to manage output file (with robots or some debug informations).
 
 ```perl
 use perluim::file; 
@@ -19,30 +19,47 @@ $file->save('superwoman.txt',\@Arr);
 
 ## API
 
-#### load() 
+### load(fileName?: string) 
+> Return array of string
 
-Return all lines in a array. 
+Return all lines in a array. Put fileName argument if your class does'nt have a fileName like this : 
+
+```perl
+my @Arr;
+$Arr = new perluim::file()->load('file.txt');
+# OR
+$Arr = new perluim::file('file.txt')->load();
+```
 
 ---
 
-#### loadString() 
+### loadString(fileName?: string) 
+> Return string
 
 Return all lines as String (usefull if you want to load a SQL Request etc..).
 
 ```perl
-my $file = new perluim::file('createTable.sql');
-my $SQL_Str = $file->loadString(); 
+my $SQL_Str = new perluim::file('createTable.sql')->loadString();
 
 # .. DBI do($SQL_Str) 
 ```
 
 ---
 
-#### save(output: string,array: refArray) 
+### save(output: string,array: refArray,ObjectKey?: string) 
 
-> Dont forget to escape the array with \
+> Dont forget to escape the array with \ (it's an arrayRef).
 
 ```perl
 my @Arr = ('s00v09930235','s00v09930236');
 file->save('serversList.txt',\@Arr);
+```
+
+if you want to echo robot name from an array of robot Object use the argument `ObjectKey` 
+
+```perl
+my ($RC,@Robots) = $hub->arrayRobots(); 
+if($RC == NIME_OK) {
+    new perluim::file()->save('serversList.txt',\@Robots,'name');
+}
 ```
