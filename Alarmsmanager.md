@@ -19,9 +19,10 @@ $alarm_lostcontact->call();
 
 ## API 
 
-#### call(alarmName: string,hashVariables?: hash) : BOOLEAN,AlarmID
+### call(alarmName: string,hashVariables?: hash)
+> Return boolean,AlarmID
 
-PDS : 
+##### Configuration file (PDS) : 
 ```xml
 <messages>
     <callback_fail>
@@ -33,7 +34,7 @@ PDS :
 </messages>
 ```
 
-Script (main)
+##### Script (main)
 ```perl
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
 $alarm_manager->call('callback_fail',{ 
@@ -48,11 +49,48 @@ Return (alarm)
 
 ---
 
-#### get(alarmName: string) : BOOLEAN,AlarmID
+### get(alarmName: string)
+> Return AlarmsTask
 
 ```perl
 my $alarm_manager = new perluim::alarmsmanager($CFG,"messages");
 my $callback_fail = $alarm_manager->get('callback_fail');
+$callback_fail->call({ 
+    callback => "test", 
+    probe => 'cdm', 
+    hubname=> 'GLNMS-PHUB'
+});
+```
+
+# AlarmsTask
+
+AlarmsTask is a sub class for AlarmsManager.
+
+## Variables 
+
+| Name | Type |
+| --- | --- |
+| name | string |
+| message | string |
+| severity | number |
+| token | string |
+| subsystem | string | 
+
+##### How to use variables
+
+```perl
+$Console->print($alarmsTask->{variableName});
+```
+
+## API
+
+### call(hashRef: hash)
+> Return boolean,AlarmID
+
+```perl
+my $callback_fail = $alarm_manager->get('callback_fail');
+
+$Console->print("Severity of callback_fail equal => $callback_fail->{severity}");
 $callback_fail->call({ 
     callback => "test", 
     probe => 'cdm', 
