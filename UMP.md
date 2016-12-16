@@ -16,8 +16,15 @@ else {
 }
 ```
 
-# API
+## API
 
-#### isConnected() 
+### isConnected() 
+> Return boolean
 
-Return 1 or 0 (1 to say the connected is sucessfull)
+Return 1 or 0 (1 to say the connected is sucessfull).
+
+--- 
+
+### checkPool(login: string,password: string) 
+
+Connect to one UMP.
