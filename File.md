@@ -20,8 +20,15 @@ $file->save('superwoman.txt',\@Arr);
 ## Variables 
 
 | Name | Type |
+| --- | --- | 
 | fileName | string |
 | content | string or array |
+
+##### How to use variables
+
+```perl
+$Console->print($file->{variableName});
+```
 
 ## API
 
