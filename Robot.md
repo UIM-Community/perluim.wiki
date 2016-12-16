@@ -2,38 +2,98 @@
 
 ## Variables 
 
+| Name | Type |
+| --- | --- | 
+| name | string |
+| origin | string |
+| addr | string |
+| port |  number |
+| version | string |
+| ip | string |
+| status | number |
+| os_major | string |
+| os_minor | string |
+| os_user1 | string |
+| os_user2 | string |
+| os_description | string |
+| ssl_mode | string |
+| device_id | string |
+| metric_id | string |
+
+--- 
+
+> Extended by **getInfo callback**.
+
+| Name | Type |
+| --- | --- |
+| hubname | string |
+| hubip | string |
+| domain | string |
+| robotip | string |
+| hubrobotname | string |
+| uptime | number |
+| started | string date |
+| os_version | string |
+| workdir | string |
+| log_level | number |
+| source | string |
+
+---
+
+> Extended by **getHub callback** 
+
+| Name | Type |
+| --- | --- |
+| phub_domain | string |
+| phub_name | string |
+| phub_robotname | string |
+| phub_ip | string |
+| phub_dns_name | string |
+| phub_port | string |
+| shub_domain | string |
+| shub_name | string |
+| shub_robotname | string |
+| shub_ip | string |
+| shub_dns_name | string |
+| shub_port | string |
+
 ## Constructor 
 
 Robot object take a PDS argument. 
 
 ## API
 
-### getInfo()
+### (local_)getInfo()
+> Return NIMRC
 
-> Execute get_info callback and add all field to the robot.
+Execute `get_info` callback from controller and add all fields directly to the robot.
 
 ```perl
-$robot->getInfo();
-print $robot{hubname}."\n";
+my $RC = $robot->getInfo();
+if($RC == NIME_OK) {
+    $Console->print($robot->{hubname});
+}
 ```
 
 ---
 
-### getLocalInfo()
-
-> Execute get_info callback with nimRequest and add all field to the robot.
+### (local_)getHub() 
+> Return NIMRC
 
 ```perl
-$robot->getLocalInfo();
-print $robot{hubname}."\n";
+my $RC = $robot->getHub();
+if($RC == NIME_OK) {
+    $Console->print($robot->{phub_name});
+}
 ```
 
 ---
 
-### getHub() 
+### (local_)getHub_asHash() 
+> Return NIMRC,Hash
 
 ```perl
-my ($RC,$Hub) = robot->getHub();
+my ($RC,$Hash) = $robot->getHub_asHash();
 if($RC == NIME_OK) {
     # Exploit $hub as ref Hash.
 }
@@ -41,20 +101,13 @@ if($RC == NIME_OK) {
 
 ---
 
-### getLocalHub()
-
-```perl
-robot->getLocalHub();
-```
-
----
-
-### getPackages() : array 
+### (local_)packagesArray()
+> Return NIMRC,Array of package
 
 Get installed packages on the robot.
 
 ```perl
-my ($RC,Packages) = robot->getPackages();
+my ($RC,Packages) = $robot->packagesArray();
 if($RC == NIME_OK) {
    # ...
 }
@@ -62,18 +115,13 @@ if($RC == NIME_OK) {
 
 ---
 
-### getLocalPackages() : array 
-
-Same as getPackages() but with nimRequest 
-
----
-
-### getArrayProbes() : array 
+### (local_)probesArray()
+> Return NIMRC,Array of probes
 
 Get installed probes on the robot.
 
 ```perl
-my ($RC,@Probes) = robot->getArrayProbes();
+my ($RC,@Probes) = $robot->getArrayProbes();
 if($RC == NIME_OK) {
    # ...
 }
@@ -81,10 +129,11 @@ if($RC == NIME_OK) {
 
 ---
 
-### probeConfig_set(probeName: string,section: string,key: string,value: string)
+### (local_)probeConfig_set(probeName: string,section: string,key: string,value: string)
+> Return NIMRC
 
 ```perl
-my $RC = robot->probeConfig_set('cdm','setup','loglevel','2');
+my $RC = $robot->probeConfig_set('cdm','setup','loglevel','2');
 if($RC == NIME_OK) {
    # ...
 }
@@ -92,12 +141,13 @@ if($RC == NIME_OK) {
 
 ---
 
-### probeConfig_get(probeName: string,var?: string)
+### (local_)probeConfig_get(probeName: string,var?: string)
+> Return NIMRC,Hash or value config
 
 > If you enter var argument, the method return only value. Else it return a hash value.
 
 ```perl
-my ($RC,$loglevel) = robot->probeConfig_get('cdm','setup/loglevel');
+my ($RC,$loglevel) = $robot->probeConfig_get('cdm','setup/loglevel');
 if($RC == NIME_OK) {
    $Console->print("$loglevel");
 }
@@ -106,7 +156,7 @@ if($RC == NIME_OK) {
 **Exemple 2 with hash value** 
 
 ```perl
-my ($RC,$Hash) = robot->probeConfig_get('cdm');
+my ($RC,$Hash) = $robot->probeConfig_get('cdm');
 if($RC == NIME_OK) {
    foreach my $key (keys %{ $Hash }) {
        $Console->print("$key => $Hash->{$key}");
@@ -116,12 +166,13 @@ if($RC == NIME_OK) {
 
 ---
 
-### getRobotCFG(filepath: string) : NIMRC 
+### (local_)getRobotCFG(filepath: string)
+> Return NIMRC
 
 > The file is saved with format : robot_$self->{name}_.cfg
 
 ```perl 
-my $RC = robot->getRobotCFG('output/$ExecutionDate');
+my $RC = $robot->getRobotCFG('output/$ExecutionDate');
 if($RC == NIME_OK) {
     # Do actions here on robot.cfg 
 }
@@ -129,10 +180,18 @@ if($RC == NIME_OK) {
 
 ---
 
-### probeExist(probeName: string) : NIMRC
+### scanRobotCFG(filepath: string,key: string,value: string)
+> Return Boolean
+
+Test robot configuration and return 1 or 0 if we find the expected key/value. (Beta feature).
+
+---
+
+### (local_)probeExist(probeName: string)
+> Return NIMRC,Hash of probe
 
 ```perl 
-my ($RC,$HashProbe) = robot->probeExist('Checkconfig');
+my ($RC,$HashProbe) = $robot->probeExist('Checkconfig');
 if($RC == NIME_OK) {
     foreach my $key (keys %{ $HashProbe }) {
         $Console->print("$key => $HashProbe->{$key}");
@@ -142,12 +201,13 @@ if($RC == NIME_OK) {
 
 ---
 
-### probeRestart(probeName: string) : NIMRC
-### probeDeactivate(probeName: string) : NIMRC
-### probeActivate(probeName: string) : NIMRC 
+### (local_)probeRestart(probeName: string)
+### (local_)probeDeactivate(probeName: string)
+### (local_)probeActivate(probeName: string) 
+> Return NIMRC
 
 ```perl
-my $rc = robot->probeRestart('logmon');
+my $RC = $robot->probeRestart('logmon');
 if($RC == NIME_OK) {
     # ...
 }
@@ -155,9 +215,10 @@ if($RC == NIME_OK) {
 
 --- 
 
-### removeProbe(packageName: string,probeName: string) : NIMRC 
+### removeProbe(packageName: string,probeName: string)
+> Return NIMRC
 
-> Unstable method 
+**Unstable method**. Stable implementation for R4.0
 
 ```perl
 my $rc = robot->removeProbe('package','probe');
@@ -189,3 +250,10 @@ if($rc == NIME_OK) {
 ### moveRobot(domain,source_hubname,source_robot,primary_hub,primary_servername,secondary_hub,secondary_servername) : NIMRC
 
 > Warning moveRobot is executed in two callbacks 
+
+--- 
+
+### (local_)cacheClean()
+> Return NIMRC
+
+Clean the robot cache. Useful if you want to push information like `origin` or `os_user2` to the hub.
