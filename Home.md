@@ -14,6 +14,8 @@ use lib "D:/apps/Nimsoft/Perl64/lib/Win32API";
 You need the CA UIM PerlSDK installed on the hub. Each script have to be runned from a hub.
 
 ## API
+> Method with **local_ are nimRequest**. 
+
 - **MAIN API** [HERE](https://github.com/fraxken/perluim/wiki/Main)
 - **HUB API =>** [HERE](https://github.com/fraxken/perluim/wiki/hub)
 - **ROBOT API =>** [HERE](https://github.com/fraxken/perluim/wiki/Robot)
