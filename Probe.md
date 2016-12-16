@@ -1,6 +1,6 @@
 # Probe
 
-Exemple : 
+## Introduction exemple
 
 ```perl
 my ($RC,$Hub) = $SDK->getLocalHub();
@@ -24,15 +24,62 @@ if($RC == NIME_OK) {
 }
 ```
 
-# API 
+## Variables 
 
-#### getCfg(filepath: string)
+| Name | Type |
+| --- | --- |
+| name | string |
+| addr | string |
+| robotname | string |
+| description | string |
+| group | string |
+| active | number |
+| type | string |
+| command | string |
+| config | string |
+| logfile | string |
+| workdir | string |
+| arguments | string |
+| pid | number |
+| times_started | any | 
+| last_started | string date | 
+| pkg_name | string |
+| pkg_version | string |
+| pkg_build | string | 
+| process_state | number |
+| port | number |
+| times_activated | string date | 
+| timespec | string |
+| last_action | string |
+| is_marketplace | number | 
 
-#### getLog(filepath: string)
+## Constructor 
 
-#### setKey(section: string,key: string,value: string) 
+The probe constructor take three arguments : 
 
-It's probe_config_set callback from controller probe.
+- First if the probe name.
+- Second is a PDS object with all probes. 
+- Third is the robot addr. 
+
+> Roadmap : Rework of probe class planned for R4.0
+## API 
+
+### getCfg(filepath: string)
+
+Get probe configuration file and save it to `filepath` location.
+
+---
+
+### getLog(filepath: string)
+
+Get probe log file and save it to `filepath` location.
+
+---
+
+### (local_)setKey(section: string,key: string,value: string) 
+> Return NIMRC
+
+It's the `probe_config_set` callback from controller probe.
 
 ```perl 
 my $RC = probe->setKey('setup','loglevel','3);
@@ -41,9 +88,12 @@ if($RC == NIME_OK) {
 }
 ```
 
-#### getKey(var?: string) 
+---
 
-It's probe_config_get callback from controller probe.
+### (local_)getKey(var?: string) 
+> Return NIMRC,Hash or unique value
+
+It's the `probe_config_get` callback from controller probe.
 
 ```perl
 my ($RC,$loglevel) = probe->getKey('setup/loglevel'); 
