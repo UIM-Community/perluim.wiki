@@ -1,6 +1,8 @@
 # Nimdate 
 
-Exemple from alarms_management probe : 
+## Use case
+
+Use the `diff` variable to get the difference time in **second**.
 
 ```perl
 my $nimDate = new perluim::nimdate($_->{timeLast});
