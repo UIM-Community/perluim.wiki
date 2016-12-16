@@ -17,6 +17,12 @@ my @Arr = ('s00v09930235','s00v09930236');
 $file->save('superwoman.txt',\@Arr);
 ```
 
+## Variables 
+
+| Name | Type |
+| fileName | string |
+| content | string or array |
+
 ## API
 
 ### load(fileName?: string) 
