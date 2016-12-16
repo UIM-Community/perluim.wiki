@@ -1,13 +1,64 @@
-# HUB.pm API
+# HUB
+
+## Variables 
+
+| Name | Type |
+| --- | --- |
+| name | string |
+| robotname | string |
+| addr | string |
+| domain | string |
+| ip | string |
+| port | number |
+| status | number |
+| version | string |
+| origin | string |
+| source | string |
+| last | string |
+| license | string |
+| sec_on | string |
+| sec_ver | string |
+| ssl_mode | number |
+| ldap | string |
+| ldap_version | string |
+| tunnel | yes or no |
+| uptime | number |
+| started | string date | 
+
+##### How to use variables
+
+```perl
+$Console->print($hub->{variableName});
+```
+
+## Constructor
+
+The robot Object take a pds as argument. You can create this PDS by yourself or take one from a nimsoft Request.
+
+```perl
+my $PDS = pdsCreate();
+my ($RC,$NMS_RES) = nimNamedRequest("/DOMAIN/HUBNAME/ROBOTNAME/hub","getrobots",$PDS);
+pdsDelete($PDS);
+
+my @RobotsList = ();
+if($RC == NIME_OK) {
+    my $ROBOTS_PDS = Nimbus::PDS->new($NMS_RES);
+    for( my $count = 0; my $ROBOTNFO = $ROBOTS_PDS->getTable("robotlist",PDS_PDS,$count); $count++) {
+        my $ROBOT = new perluim::robot($ROBOTNFO);
+        push(@RobotsList,$ROBOT);
+    }
+}
+```
 
 ## API 
 
-#### getInfo() : NIMRC,HASH
+### getInfo()
+> Return NIMRC,Hash
 
 Execute the callback "get_info" from controller probe.
 
 ```perl
-my ($RC,$HashInfo) = hub->getInfo();
+my ($RC,$HashInfo) = $hub->getInfo();
 if($RC == NIME_OK) {
     $Console->print($HashInfo->{processor_type});
 }
@@ -15,9 +66,10 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getEnv(variable?: string) : NIMRC,HASH
+### getEnv(variable?: string)
+> Return NIMRC,Hash
 
-Execute the callback "get_environment" from controller probe.
+Execute the callback `get_environment` from controller probe. You can put a variable as argument if you want **to check if this variable exist or not**.
 
 ```perl
 my ($RC,$HashEnv) = hub->getEnv('PERL5LIB');
@@ -28,18 +80,25 @@ if($RC == NIME_OK) {
 
 ---
 
-#### archive() : archive 
+### archive(probePort?: number)
+> Return archive class (archive.pm)
 
-Return archive class
+Put probePort as argument if you want to use `local` call from archive. That can be the port of `ADE` or `Distsrv` as well.
+
+```perl 
+my $hub_archive = $hub->archive();
+$hub_archive->deletePackage(pkg); # Exemple, you need pkg here !
+```
 
 ---
 
-#### removeRobot(robotname: string) : NIMRC 
+### (local_)removeRobot(robotname: string)
+> Return NIMRC
 
 Unsubsribe robot from a hub. 
 
 ```perl
-my $RC = hub->removeRobot('test_robot');
+my $RC = $hub->removeRobot('test_robot');
 if($RC == NIME_OK) {
     # ...
 }
@@ -47,12 +106,13 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getRobots(robotname?: string): (NIMRC,PDS)
+### getRobots(robotname?: string)
+> Return NIMRC,Hash
 
-Get all robots or only one by putting the name at first argument. (As HASH)
+Get all robots or only one by putting the name at first argument. (As HASH). 
 
 ```perl
-my ($RC,$PDS) = hub->getRobots();
+my ($RC,$Hash) = hub->getRobots();
 if($RC == NIME_OK) {
     # ...
 }
@@ -60,55 +120,53 @@ if($RC == NIME_OK) {
 
 ---
 
-#### getArrayRobots() : array 
+### (local_)robotsArray()
+> Return NIMRC,Array of robot
 
-Get all robots in a array.
+Get all robots in an array Object.
 
 ```perl
-my ($RC,@Robots) = hub->getArrayRobots();
+my ($RC,@Robots) = $hub->robotsArray();
 if($RC == NIME_OK) {
     # ...
 }
 ```
 
-#### getRobots(robotname?: string): (NIMRC,PDS)
+---
 
-Get all robots or only one by putting the name at first argument. (As HASH)
+### (local_)robotsHash()
+> Return NIMRC,Hash of robot
+
+Get all robots in a Hash table. The key is the robot name.
 
 ```perl
-my ($RC,$PDS) = hub->getRobots();
+my ($RC,%Robots) = $hub->robotsHash();
 if($RC == NIME_OK) {
     # ...
 }
 ```
 
-#### getlocalRobots() : (NIMRC,hash)
-
-Same as getArrayRobots but with nimrequest.
-
 ---
 
-#### probeList(probeName: string) 
+### (local_)probeList(probeName?: string) 
+> Return NIMRC,Array of probe
+
+You can put a probeName as argument if you want only one probe.
 
 ```perl
-my ($RC,$ProbeList) = hub->probeList('cdm'); 
+my ($RC,$ProbeList) = $hub->probeList('cdm'); 
 if($RC == NIME_OK) {
-    $ProbeList->{cdm}
+    $Console->print($ProbeList->{cdm}->{name});
 }
 ```
 
 ---
 
-#### local_probeList(probeName: string) 
-
-Same ad probeList but with nimRequest.
-
----
-
-#### tunnelsList(): NIMRC,Tunnels
+### (local_)tunnelsList()
+> Return NIMRC,Array of tunnel
 
 ```perl
-my ($RC,@Tunnels) = hub->tunnelsList();
+my ($RC,@Tunnels) = $hub->tunnelsList();
 if($RC == NIME_OK) {
     foreach(@Tunnels) {
         $Console->print($_->{id});
@@ -118,12 +176,13 @@ if($RC == NIME_OK) {
 
 ---
 
-#### queueState(queueName,state): NIMRC
+### (local_)setQueue_state(queueName: string,state: boolean)
+> Return NIMRC
 
 Active or deactive a queue (with 1 or 0 as state argument).
 
 ```perl
-my $RC = hub->queueState('HUB_QUEUE_1',1); 
+my $RC = $hub->setQueue_state('HUB_QUEUE_1',1); 
 if($RC == NIME_OK) {
     # ...
 }
@@ -131,10 +190,13 @@ if($RC == NIME_OK) {
 
 ---
 
-#### queueDelete(queueName): NIMRC
+### (local_)queueDelete(queueName: string)
+> Return NIMRC
+
+queueName is not an optional argument.
 
 ```perl
-my $RC = hub->queueDelete('HUB_QUEUE_1'); 
+my $RC = $hub->queueDelete('HUB_QUEUE_1'); 
 if($RC == NIME_OK) {
     $Console->print("Queue deleted successfully");
 }
@@ -142,10 +204,11 @@ if($RC == NIME_OK) {
 
 ---
 
-#### queueList(): NIMRC,queues
+### (local_)queueList()
+> Return NIMRC,Array of queue
 
 ```perl
-my ($RC,@Queues) = hub->queueList();
+my ($RC,@Queues) = $hub->queueList();
 if($RC == NIME_OK) {
     foreach(@Queues) {
         $Console->print($_->{subject});
@@ -155,12 +218,13 @@ if($RC == NIME_OK) {
 
 ---
 
-#### probeVerify(probeName: string): NIMRC
+### (local_)probeVerify(probeName: string)
+> Return NIMRC
 
 Probe_verify callback from controller.
 
 ```perl
-my $rc = hub->probeVerify('logmon');
+my $RC = $hub->probeVerify('logmon');
 if($RC == NIME_OK) {
     # ...
 }
