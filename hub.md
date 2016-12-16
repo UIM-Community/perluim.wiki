@@ -52,7 +52,7 @@ if($RC == NIME_OK) {
 
 ## API 
 
-### getInfo()
+### (local_)getInfo()
 > Return NIMRC,Hash
 
 Execute the callback "get_info" from controller probe.
@@ -66,7 +66,7 @@ if($RC == NIME_OK) {
 
 ---
 
-### getEnv(variable?: string)
+### (local_)getEnv(variable?: string)
 > Return NIMRC,Hash
 
 Execute the callback `get_environment` from controller probe. You can put a variable as argument if you want **to check if this variable exist or not**.
