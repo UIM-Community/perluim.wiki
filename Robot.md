@@ -215,7 +215,7 @@ if($RC == NIME_OK) {
 
 --- 
 
-### removeProbe(packageName: string,probeName: string)
+### (local_)removeProbe(packageName: string,probeName: string)
 > Return NIMRC
 
 **Unstable method**. Stable implementation for R4.0
@@ -229,18 +229,22 @@ if($RC == NIME_OK) {
 
 --- 
 
-### updateOrigin(value) : NIMRC
-### updateDomain(value) : NIMRC
-### updateUsertag2(value) : NIMRC
-### updateSecondary(domain,hubname,hubrobot_name) : NIMRC
+### updateOrigin(value)
+### updateDomain(value)
+### updateUsertag2(value)
+### updateSecondary(domain,hubname,hubrobot_name)
+> Return NIMRC
+
+No local implementation. **Roadmap R4.0**
 
 ---
 
 ### setMaintenance(state: 'actif' | 'inactif',time?: number) 
+> Return NIMRC
 
 ```perl
-my $rc = robot->setMaintenace('actif',31536000); # => 1 month 
-if($rc == NIME_OK) {
+my $RC = robot->setMaintenace('actif',31536000); # => 1 month 
+if($RC == NIME_OK) {
     # ...
 }
 ```
@@ -249,7 +253,7 @@ if($rc == NIME_OK) {
 
 ### moveRobot(domain,source_hubname,source_robot,primary_hub,primary_servername,secondary_hub,secondary_servername) : NIMRC
 
-> Warning moveRobot is executed in two callbacks 
+> Warning moveRobot is executed by two callbacks 
 
 --- 
 
