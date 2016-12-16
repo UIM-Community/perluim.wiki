@@ -15,9 +15,10 @@ $Console->print('test_probe started!',3);
 
 # Close the log!
 $Console->finalTime($time);
-$| = 1; # Fix buffering issue
 $Console->copyTo('output');
 ```
+
+> R3.0 Is now including Auto-flush.
 
 # Loglevel
 
