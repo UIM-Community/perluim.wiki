@@ -1,92 +1,110 @@
 # Main 
 
-# API
+## Variables 
 
-#### setLog(log)
+| Name | Type | 
+| --- | --- |
+| domain | string | 
 
-Apply perluim::log Object to the main class.
+##### How to use variables
 
 ```perl
-main->setLog($Console)
+$Console->print($UIM->{variableName});
 ```
 
-#### setAuthentification(login: string,password: string)
+## Constructor 
 
-Set authentification for HTTP method (UMP).
+Main object only take the UIM Domain to be instancied.
 
-#### HTTP(method: string,url: string) 
-
-> Dont forget to do main->setAuthentification('login','password');
-
-**Exemple from my script alarms_management :** 
 ```perl
-my $HTTP_Res = main->HTTP("GET","$UMP_Pool->{active}/rest/alarms");
-if($HTTP_Res->{"_rc"} == 200) {
-    my $HASH_UMP_Alarms = JSON->new->utf8(1)->decode( $HTTP_Res->decoded_content );
-    my @ARR_Alarms = ();
-    foreach my $alarm ( @{ $HASH_UMP_Alarms->{"alarm"} } ) {
-        push(@ARR_Alarms,new perluim::alarms($alarm));
-    }
-}
+my $UIM = new perluim::main('My-Domain'); 
+$UIM->method(arguments); # Call method like this!
 ```
 
-#### getLocalRobot() 
+## API
+
+> This API does'nt not contain **any nimRequest** (only nimNamedRequest). 
+
+---
+
+### getLocalRobot()
+> Return NIMRC,Robot
 
 Get the robot where you script is launched.
 
 ```perl
-my ($RC,$Robot) = main->getLocalRobot();
+my ($RC,$Robot) = $UIM->getLocalRobot();
 if($RC == NIME_OK) {
     $Console->print("$Robot->{name}");
 }
 ```
 
-#### getAllRobots() 
+---
+
+### getAllRobots() 
+> Return NIMRC,Hash of robot Object
+
+Get all robots from your domain in a hash table with key equal to the robot name and value to the robot Object.
 
 ```perl
-my @Robots = main->getAllRobots();
+my ($RC,%Robots) = $UIM->getAllRobots();
+if($RC == NIME_OK) {
+    foreach my $robotName (keys %Robots) {
+        $Console->print("Processing robot => $robotName"); 
+        # Make other call here like : $Robots{$robotName}->probesArray();
+    }
+}
 ```
 
-#### getLocalHub()
+This function call internal methods `getArrayHubs()` and `getArrayRobots()`.
+
+---
+
+### getLocalHub()
+> Return NIMRC,Hub Object
 
 Get the hub where the script is executed.
 
 ```perl
-my ($RC,$hub) = main->getLocalHub();
+my ($RC,$hub) = $UIM->getLocalHub();
 if($RC == NIME_OK) {
     $Console->print("$hub->{name}");
 }
 ```
 
-#### getArrayHubs()
+---
+
+### getArrayHubs(hubAddr?: string)
+> Return NIMRC,Array of hub object
+
+Get an array of all hubs. You can specify a default hubAddr to call (default is set to 'hub').
 
 ```perl
-my ($RC,@Hubs) = main->getArrayHubs();
+my ($RC,@Hubs) = $UIM->getArrayHubs();
 foreach my $hub (@Hubs) {
+    my ($RC_Robot,@Robots) = $hub->getArrayRobots(); 
     # ...
 }
 ```
 
-#### getHashHubs() 
+---
+
+### getHashHubs(hubAddr?: string) 
+> Return NIMRC,Hash of hub object
+
+The key of returned hash is the name of the hub.
 
 ```perl 
 my ($RC,%Hubs) = main->getHashHubs();
 foreach my $hub (values %Hubs) {
-    print $hub->{name}."\n";
+    $Console->print($hub->{name});
 }
 ```
 
-#### createDirectory(path: string) 
+--- 
 
-```perl
-main->createDirectory('ouput/test');
-```
-
-#### getDate() 
-
-Return a date like this `20161121_181718`
-
-#### getHashRobots(hubname: string,hubserver: string) : (NIMRC,HASH)
+### getHashRobots(hubname: string,hubserver: string)
+> Return NIMRC,Hash of robot
 
 Get robots hash from a specific hub.
 
@@ -99,7 +117,10 @@ if($RC == NIME_OK) {
 }
 ```
 
-#### getArrayRobots(hubname: string,hubserver: string) : (NIMRC,ARRAY)
+--- 
+
+### getArrayRobots(hubname: string,hubserver: string)
+> Return NIMRC,Array of robot
 
 Get robots array from a specific hub.
 
@@ -110,25 +131,4 @@ if($RC == NIME_OK) {
 
     }
 }
-```
-
-#### getLocalArrayRobots(retry: number)
-
-Get robotslist from the hub where the script is launched.
-
-```perl
-my ($RC,@Robots) = main->getLocalArrayRobots(3);
-if($RC == NIME_OK) {
-    foreach my $Robot (@Robots) {
-
-    }
-}
-```
-
-#### doSleep(nTime: number)
-
-Sleep the script for 'nTime'.
-
-```perl
-main->doSleep(10); # Equal to 10 secondes
 ```
