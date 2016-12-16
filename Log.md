@@ -20,7 +20,7 @@ $Console->copyTo('output');
 
 > R3.0 Is now including Auto-flush.
 
-# Loglevel
+## Loglevel
 
 | Level | Header |
 | --- | --- | 
@@ -32,11 +32,18 @@ $Console->copyTo('output');
 | 5 | Empty |
 | 6 | Success |
 
-# API 
+## Constructor 
 
-#### constructor(logpath,loglevel,logsize,rewriteLog)
+The log constructor take four argument : 
 
-#### setLevel(level: number) 
+- **Log name** : The name of the log.
+- **Log level** : The level of the log.
+- **Log size** : The maximum size of the log (put 0 if you want no maximum logsize). 
+- **Log rewrite** : Rewrite configuration on startup. (Put no if you want nimLog behavior with log size).
+
+## API 
+
+### setLevel(level: number) 
 
 Reconfigure / set loglevel 
 ```perl
@@ -45,13 +52,13 @@ $Console->setLevel($CFG->{setup}->{loglevel});
 
 ---
 
-#### close()
+### close()
 
 Close logfile.
 
 ---
 
-#### print(message: string,level: number)
+### print(message: string,level?: number)
 
 ```perl
 $Console->print('Hello world!',3);
@@ -60,7 +67,7 @@ $Console->print('Critical error!',0);
 
 ---
 
-#### dateLog() 
+### dateLog() 
 
 Return CA UIM formatted date!
 
@@ -68,7 +75,7 @@ Exemple : `Nov 22 09:58:06`
 
 ---
 
-#### cleanDirectory(path: string,maxAge: number) 
+### cleanDirectory(path: string,maxAge: number) 
 
 Clean directories when the time is outdated. 
 
@@ -80,7 +87,7 @@ $Console->cleanDirectory('output',4000);
 
 ---
 
-#### finalTime(timer: timer) 
+### finalTime(timer: timer) 
 
 Print the final execution time.
 
@@ -94,7 +101,7 @@ return something like that `Final execution time = 0.00 second(s) [0.00 minutes]
 
 ---
 
-#### copyTo(directoryPath: string) 
+### copyTo(directoryPath: string) 
 
 Copy the logfile to a another destination ! 
 
