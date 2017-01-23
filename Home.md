@@ -2,14 +2,9 @@
 
 It's a Object-oriented perl framework for CA UIM (Unified infrastructure manager).
 
-## Installation instruction
+## Starter guide 
 
-Dont forget to replace all lib path on each .pm file 
-
-```perl
-use lib "D:/apps/Nimsoft/perllib";
-use lib "D:/apps/Nimsoft/Perl64/lib/Win32API";
-```
+Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim/wiki/Starter-guide)
 
 You need the CA UIM PerlSDK installed on the hub. Each script have to be runned from a hub.
 
@@ -30,8 +25,4 @@ You need the CA UIM PerlSDK installed on the hub. Each script have to be runned 
 - **UTILS API =>** [HERE](https://github.com/fraxken/perluim/wiki/Utils)
 
 Other objets does'nt have proper method (just ready-only object).
-
-## Starter guide
-
-> Comming soon
 
