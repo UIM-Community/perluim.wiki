@@ -52,3 +52,27 @@ print "$lowerIndex\n"; # Return 1
 ``` 
 
 ---
+
+### generateAlarm(hashRef: hash)
+
+Return a PDS for the callback post_raw of spooler probe.
+
+```perl
+my %AlarmObject = (
+    severity => $alarm_severity,
+    message => "Probe $probe->{name} does'nt respond to the callback $callback'",
+    robot => "$robot->{name}",
+    domain => "$Domain",
+    probe => "robots_checker",
+    origin => "$robot->{origin}",
+    source => "$robot->{ip}",
+    dev_id => "$robot->{device_id}",
+    met_id => "$robot->{metric_id}",
+    subsystem => $alarm_subsys,
+    suppression => "",
+    usertag1 => "$robot->{os_user1}",
+    usertag2 => "$robot->{os_user2}"
+);
+my ($PDS,$alarmid) = perluim::utils::generateAlarm('alarm',\%AlarmObject);
+my ($rc_alarm,$res) = nimRequest("$robot->{name}",48001,"post_raw",$PDS);
+```
