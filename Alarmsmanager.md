@@ -97,3 +97,26 @@ $callback_fail->call({
     hubname=> 'GLNMS-PHUB'
 });
 ```
+
+### (unstable) customCall(alarmHashRef: hash) 
+> Return NimRC,AlarmID 
+
+Custom call use spooler post_raw callback from the robot in argument. All defaults tags like `met_id`, `origin`, are enriched automatically.
+
+```perl
+my $spooler_fail = $alarm_manager->get('spooler_fail');
+my %AlarmObject = (
+    hubname => "$hub->{name}",
+    robot => $robot,
+    domain => "$Domain",
+    probe => "selfmonitoring"
+);
+my ($rc_alarm,$alarmid) = $spooler_fail->customCall(\%AlarmObject);
+
+if($rc_alarm == NIME_OK) {
+    $Console->print("Alarm generated : $alarmid - [$spooler_fail->{severity}] - $spooler_fail->{subsystem}");
+}
+else {
+    $Console->print("Failed to create alarm!",1);
+}
+```
