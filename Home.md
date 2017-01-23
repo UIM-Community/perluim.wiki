@@ -6,8 +6,6 @@ It's a Object-oriented perl framework for CA UIM (Unified infrastructure manager
 
 Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim/wiki/Starter-guide)
 
-You need the CA UIM PerlSDK installed on the hub. Each script have to be runned from a hub.
-
 ## API
 > Method with **local_ are nimRequest**. 
 
