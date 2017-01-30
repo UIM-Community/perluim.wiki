@@ -1,11 +1,11 @@
-# File
+# Filereader
 
 A little class to manage output file (with robots or some debug informations).
 
 ```perl
-use perluim::file; 
+use perluim::filereader; 
 
-my $file = new perluim::file('robots.txt');
+my $file = new perluim::filereader('robots.txt');
 my ($rc,@rows) = $file->load();
 if($rc) {
     foreach(@rows) {
@@ -39,9 +39,9 @@ Return all lines in a array. Put fileName argument if your class does'nt have a 
 
 ```perl
 my @Arr;
-$Arr = new perluim::file()->load('file.txt');
+$Arr = new perluim::filereader()->load('file.txt');
 # OR
-$Arr = new perluim::file('file.txt')->load();
+$Arr = new perluim::filereader('file.txt')->load();
 ```
 
 ---
@@ -52,7 +52,7 @@ $Arr = new perluim::file('file.txt')->load();
 Return all lines as String (usefull if you want to load a SQL Request etc..).
 
 ```perl
-my $SQL_Str = new perluim::file('createTable.sql')->loadString();
+my $SQL_Str = new perluim::filereader('createTable.sql')->loadString();
 
 # .. DBI do($SQL_Str) 
 ```
@@ -73,6 +73,6 @@ if you want to echo robot name from an array of robot Object use the argument `O
 ```perl
 my ($RC,@Robots) = $hub->arrayRobots(); 
 if($RC == NIME_OK) {
-    new perluim::file()->save('serversList.txt',\@Robots,'name');
+    new perluim::filereader()->save('serversList.txt',\@Robots,'name');
 }
 ```
