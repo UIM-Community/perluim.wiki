@@ -10,15 +10,44 @@ Sleep the script for `count` second.
 
 ---
 
+### strBeginWith(str: string,carac: string)
+> Return 1 or 0 (boolean) 
+
+```perl 
+if(perluim::utils::strBeginWith('/cmd','/')) {
+    $Console->print("This is a command!");
+}
+```
+
+---
+
 ### createDirectory(path: string) 
 
 Create directory. Can create multiple depth directory like `t1/t2/t3` => It will create t1 , t2 and t3 directory.
 
+```perl
+perluim::utils::createDirectory("output/$executionTime");
+```
+
 --- 
 
-### randomString(length: number) 
+### rndStr(length: number,map: spread array) 
 
 Return a random string of length `x` with A-Z and 0-9 caracters.
+
+```perl
+sub nimId {
+    my $A = rndStr(10,'A'..'Z',0..9);
+    my $B = rndStr(5,0..9);
+    return "$A-$B";
+}
+```
+
+---
+
+### nimId()
+
+Return a alarm nimId.
 
 ---
 
