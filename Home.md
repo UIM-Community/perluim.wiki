@@ -18,7 +18,8 @@ Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim
 - **ALARMS API =>** [HERE](https://github.com/fraxken/perluim/wiki/alarms)
 - **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
 - **NIMDATE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Nimdate)
-- **FILE API =>** [HERE](https://github.com/fraxken/perluim/wiki/File)
+- **FILEREADER API =>** [HERE](https://github.com/fraxken/perluim/wiki/File)
+- **FILEMAP API =>** [HERE](https://github.com/fraxken/perluim/wiki/Filemap-API)
 - **ALARMSMANAGER API =>** [HERE](https://github.com/fraxken/perluim/wiki/Alarmsmanager)
 - **UTILS API =>** [HERE](https://github.com/fraxken/perluim/wiki/Utils)
 
