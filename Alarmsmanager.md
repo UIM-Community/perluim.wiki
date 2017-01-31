@@ -98,7 +98,7 @@ $callback_fail->call({
 });
 ```
 
-### (unstable) customCall(alarmHashRef: hash) 
+### (unstable) customCall(alarmHashRef: hash,type: string) 
 > Return NimRC,AlarmID 
 
 Custom call use spooler post_raw callback from the robot in argument. All defaults tags like `met_id`, `origin`, are enriched automatically.
