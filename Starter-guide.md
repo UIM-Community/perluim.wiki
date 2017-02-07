@@ -15,6 +15,8 @@ Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/
 
 [SDK Perl Releases Notes](http://docs.nimsoft.com/prodhelp/en_US/Monitor/SDK/PerlSDK/ReleaseNotes/Perl%20SDK-2013%205.05.pdf)
 
+[Develop a custom Perl probe with this kickstarter - Part 1](https://communities.ca.com/docs/DOC-231172625)
+
 [Compiling & Installing Perl Modules on Linux](https://communities.ca.com/docs/DOC-231169163)
 
 > TODO: Add image + archive links 
