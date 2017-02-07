@@ -4,8 +4,11 @@
 
 This guide has been created to help people to start with perluim Framework. First if you want to use this framework you have to install **PERL package** and **SDK_Perl** on each hubs/robots where you want to manage a perl script/probe.
 
-1. Install Perl package ( V5.14.2 pre-compiled binaries ). 
-2. Install SDK_Perl 
+1. Install Perl on the system ( See articles in link ).
+2. Install Perl package ( V5.14.2 pre-compiled binaries ). 
+3. Install SDK_Perl 
+4. Work your probe
+5. Create a Nimsoft package ( See articles in link ).
 
 These packages are provided by CA Archives (so there are not custom packages but official packages). 
 
@@ -13,11 +16,13 @@ Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/
 
 #### Useful link
 
-[SDK Perl Releases Notes](http://docs.nimsoft.com/prodhelp/en_US/Monitor/SDK/PerlSDK/ReleaseNotes/Perl%20SDK-2013%205.05.pdf)
-
 [Develop a custom Perl probe with this kickstarter - Part 1](https://communities.ca.com/docs/DOC-231172625)
 
+[Perl probe kickstarter (PPK) - Part 2 - Package and distribute](https://communities.ca.com/docs/DOC-231172657)
+
 [Compiling & Installing Perl Modules on Linux](https://communities.ca.com/docs/DOC-231169163)
+
+[SDK Perl Releases Notes](http://docs.nimsoft.com/prodhelp/en_US/Monitor/SDK/PerlSDK/ReleaseNotes/Perl%20SDK-2013%205.05.pdf)
 
 > TODO: Add image + archive links 
 
