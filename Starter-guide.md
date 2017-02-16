@@ -3,12 +3,10 @@
 ## 1. Install perl 
 
 This guide has been created to help people to start with perluim Framework. First if you want to use this framework you have to install **PERL package** and **SDK_Perl** on each hubs/robots where you want to manage a perl script/probe.
-
-1. Install Perl on the system ( See articles in link ).
-2. Install Perl package ( V5.14.2 pre-compiled binaries ). 
-3. Install SDK_Perl 
-4. Work your probe
-5. Create a Nimsoft package ( See articles in link ).
+ 
+1. Install SDK_Perl ( Download Perl package with it ).
+2. Work your probe
+3. Create a Nimsoft package ( See articles in link ).
 
 These packages are provided by CA Archives (so there are not custom packages but official packages). 
 
@@ -28,22 +26,11 @@ Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/
 
 ## 2. Check directory 
 
-Now in the Nimsoft directory you have two files named `Perl64` and `perllib`. 
+Now in the Nimsoft directory you have two directory named (`perl64` | `perl` ) and `perllib`. 
 
 > TODO: Add image
 
-## 3. Download the framework and update .pm file
-
-Download the latest release of the framework (from release tab or directly on commits) and udpate each files to put the good path for lib. 
-
-```perl
-use lib "D:/apps/Nimsoft/perllib"; # Update with your path
-use lib "D:/apps/Nimsoft/Perl64/lib/Win32API"; # Update with your path
-```
-
-After that we can start to make our very first script/probe.
-
-## 4. Create your first probe sample
+## 3. Create your first probe sample
 
 ```perl
 use strict;
@@ -87,7 +74,25 @@ $Console->close();
 
 **Documentation on the API can be found [here](https://github.com/fraxken/perluim/wiki)**
 
-## 5. Exemple : Get hubs name 
+## 5. Lib path
+
+Update the lib path on your main perl script.
+
+For windows 
+
+```perl
+use lib "D:/apps/Nimsoft/perllib";
+use lib "D:/apps/Nimsoft/Perl64/lib/Win32API";
+```
+
+For Unix 
+
+```perl
+use lib "/opt/nimsoft/perllib";
+use lib "/opt/nimsoft/perl/lib";
+```
+
+## 6. Exemple : Get hubs name 
 
 ```perl
 sub main {
