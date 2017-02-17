@@ -32,31 +32,34 @@ Now in the Nimsoft directory you have two directory named (`perl64` | `perl` ) a
 ```perl
 use strict;
 use warnings;
-
-# require Nimsoft libs
 use lib "D:/apps/Nimsoft/perllib";
 use lib "D:/apps/Nimsoft/Perl64/lib/Win32API";
 use Nimbus::API;
 use Nimbus::CFG;
 use Nimbus::PDS;
-
-# require Perluim libs
 use perluim::log;
 use perluim::main;
 use perluim::utils;
 
 my $time = time();
+my ($Console,$Framework,$Execution_Date);
 
 # Create log file
-my $Console = new perluim::log('yourprobe.log',6,0,'yes');
+$Console = new perluim::log('yourprobe.log',6,0,'yes');
 $Console->print("yourprobe started at $time!",3);
+$Console->cleanDirectory('output',345600); # Clean directory older than 4 days.
+
+# Read configuration file 
+my $CFG                 = Nimbus::CFG->new("yourprobe.cfg");
+my $Domain              = $CFG->{"setup"}->{"domain"};
+my $Login               = $CFG->{"setup"}->{"login"};
+my $Password            = $CFG->{"setup"}->{"password"};
 
 # Create framework
-nimLogin("login","password");
-my $Framework = new perluim::main("NMS_Domain");
-my $Execution_Date = perluim::utils::getDate();
+nimLogin("$login","$password") if defined($Login) && defined($Password);
+$Framework      = new perluim::main("$Domain");
+$Execution_Date = perluim::utils::getDate();
 perluim::utils::createDirectory("output/$Execution_Date");
-$Console->cleanDirectory('output',345600); # Clean directory older than 4 days.
 
 sub main {
     # Your script here
