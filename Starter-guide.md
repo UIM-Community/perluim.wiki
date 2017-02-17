@@ -2,13 +2,14 @@
 
 ## 1. Install perl 
 
-This guide has been created to help people to start with perluim Framework. First if you want to use this framework you have to install **PERL package** and **SDK_Perl** on each hubs/robots where you want to manage a perl script/probe.
- 
-1. Install SDK_Perl ( Download Perl package with it ).
-2. Work your probe
-3. Create a Nimsoft package ( See articles in link ).
+This guide has been created to help people to start with perluim Framework. First if you want to use this framework you have to install **SDK_Perl** on each hubs/robots where you want to manage a perl script/probe. Dont forget to download all perl packages if you are on a UNIX system (like Perl_LINUX_23_64 etc..) 
 
-These packages are provided by CA Archives (so there are not custom packages but official packages). 
+1. Install SDK_Perl.
+2. See step 2 of this starter guide.
+3. Work your probe
+4. Create a Nimsoft package ( See articles in link ).
+
+These packages are provided by CA Archives (so there are not customs packages but official packages). 
 
 Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/en_US/Monitor/SDK/PerlSDK/index.htm?toc.htm?PerlSDK_5.06_titlepage.html)
 
@@ -22,13 +23,9 @@ Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/
 
 [SDK Perl Releases Notes](http://docs.nimsoft.com/prodhelp/en_US/Monitor/SDK/PerlSDK/ReleaseNotes/Perl%20SDK-2013%205.05.pdf)
 
-> TODO: Add image + archive links 
+## 2. Check directory & env variables
 
-## 2. Check directory 
-
-Now in the Nimsoft directory you have two directory named (`perl64` | `perl` ) and `perllib`. 
-
-> TODO: Add image
+Now in the Nimsoft directory you have two directory named (`perl64` | `perl` ) and `perllib`. Check your robot environment variables to find PERL5LIB variable.
 
 ## 3. Create your first probe sample
 
