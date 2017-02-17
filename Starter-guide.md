@@ -71,9 +71,9 @@ $Console->close();
 
 **Documentation on the API can be found [here](https://github.com/fraxken/perluim/wiki)**
 
-## 5. Lib path
+## 5. Lib paths
 
-Update the lib path on your main perl script.
+Update the lib paths on your main perl script.
 
 For windows 
 
@@ -89,7 +89,9 @@ use lib "/opt/nimsoft/perllib";
 use lib "/opt/nimsoft/perl/lib";
 ```
 
-## 6. Exemple : Get hubs name 
+## 6. Examples 
+
+#### Get hubs name 
 
 ```perl
 sub main {
