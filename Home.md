@@ -1,13 +1,20 @@
 # Perl UIM Framework
 
-It's a Object-oriented perl framework for CA UIM (Unified infrastructure manager).
+It's a Object-oriented perl framework for CA UIM (Unified infrastructure manager). The framework itself is maintained by GENTILHOMME Thomas.
+
+**Contact**: gentilhomme.thomas@gmail.com
+**Twitter**: @fraxken 
 
 ## Starter guide 
 
-Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim/wiki/Starter-guide)
+Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim/wiki/Starter-guide). It will help your to install Nimsoft PERL and start to create your first probe with the framework.
 
 ## API
-> Method with **local_ are nimRequest**. 
+> Method starting with **local_ are nimRequest**. So they are local request.
+
+All API are updated for the release R4.0+ ! 
+
+#### Stable
 
 - **MAIN API** [HERE](https://github.com/fraxken/perluim/wiki/Main)
 - **HUB API =>** [HERE](https://github.com/fraxken/perluim/wiki/hub)
@@ -15,13 +22,24 @@ Find the starter guide here : [Starter guide](https://github.com/fraxken/perluim
 - **ARCHIVE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Archive)
 - **LOG API =>** [HERE](https://github.com/fraxken/perluim/wiki/Log)
 - **PROBE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Probe)
-- **ALARMS API =>** [HERE](https://github.com/fraxken/perluim/wiki/alarms)
-- **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
-- **NIMDATE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Nimdate)
 - **FILEREADER API =>** [HERE](https://github.com/fraxken/perluim/wiki/File)
 - **FILEMAP API =>** [HERE](https://github.com/fraxken/perluim/wiki/Filemap-API)
 - **ALARMSMANAGER API =>** [HERE](https://github.com/fraxken/perluim/wiki/Alarmsmanager)
 - **UTILS API =>** [HERE](https://github.com/fraxken/perluim/wiki/Utils)
+- **NIMDATE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Nimdate)
+
+#### Unstable
+
+- **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
+- **ADEJOB API**
+- **DTSRVJOB API**
+- **THREADSPOOL**
+
+#### Read-only class
+
+- **ALARMS =>** [HERE](https://github.com/fraxken/perluim/wiki/alarms)
+- **TUNNELS** (TODO)
+- **QUEUE** (TODO)
 
 Other objets does'nt have proper method (just ready-only object).
 
