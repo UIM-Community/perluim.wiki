@@ -3,6 +3,7 @@
 It's a Object-oriented perl framework for CA UIM (Unified infrastructure manager). The framework itself is maintained by GENTILHOMME Thomas.
 
 **Contact**: gentilhomme.thomas@gmail.com
+
 **Twitter**: @fraxken 
 
 ## Starter guide 
