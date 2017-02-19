@@ -11,3 +11,7 @@
 - [Archive API](https://github.com/fraxken/perluim/wiki/Archive)
 - [Alarmsmanager API](https://github.com/fraxken/perluim/wiki/Alarmsmanager)
 - [Utils API](https://github.com/fraxken/perluim/wiki/Utils)
+
+***
+
+- [Roadmap](https://github.com/fraxken/perluim/wiki/Roadmap)
