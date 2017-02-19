@@ -43,3 +43,6 @@ All API are updated for the release R4.0+ !
 
 Other objets does'nt have proper method (just ready-only object).
 
+# Roadmap
+
+Find the roadmap [Here](https://github.com/fraxken/perluim/wiki/Roadmap)
