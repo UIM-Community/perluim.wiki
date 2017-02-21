@@ -34,13 +34,12 @@ All API are updated for the release R4.0+ !
 - **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
 - **ADEJOB API**
 - **DTSRVJOB API**
-- **THREADSPOOL**
 
 #### Read-only class
 
 - **ALARMS =>** [HERE](https://github.com/fraxken/perluim/wiki/alarms)
-- **TUNNELS** (TODO)
-- **QUEUE** (TODO)
+- **TUNNELS** [HERE](https://github.com/fraxken/perluim/wiki/Tunnels)
+- **QUEUE** [HERE](https://github.com/fraxken/perluim/wiki/Queue)
 
 Other objets does'nt have proper method (just ready-only object).
 
