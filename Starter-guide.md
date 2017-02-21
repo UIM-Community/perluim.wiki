@@ -15,9 +15,11 @@ Documentation for SDK Perl can be found [here](http://docs.nimsoft.com/prodhelp/
 
 #### Useful link
 
-[Develop a custom Perl probe with this kickstarter - Part 1](https://communities.ca.com/docs/DOC-231172625)
+[Perl probe kickstarter - Part 1 - Develop a custom Perl probe](https://communities.ca.com/docs/DOC-231172625)
 
-[Perl probe kickstarter (PPK) - Part 2 - Package and distribute](https://communities.ca.com/docs/DOC-231172657)
+[Perl probe kickstarter - Part 2 - Package and distribute](https://communities.ca.com/docs/DOC-231172657)
+
+[Perl probe kickstarter - Part 3 - Code, debug and deploy](https://communities.ca.com/docs/DOC-231172784)
 
 [Compiling & Installing Perl Modules on Linux](https://communities.ca.com/docs/DOC-231169163)
 
