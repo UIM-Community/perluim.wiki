@@ -14,6 +14,7 @@ This page is dedicated for all possible features that can be implemented into th
 - Add truncate method for log.pm
 - Better constant log mechanism ( with save of current execution in a specific path )
 - Evol alarms.pm to support NAS callbacks.
+- Add filemap params as properties of filemap class ( `$map->{sub}->{var}` )
 
 #### Documentation
 - Add a graphic map of all methods (cool for new users / developers). 
