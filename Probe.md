@@ -64,9 +64,9 @@ The probe constructor take three arguments :
 > Roadmap : Rework of probe class planned for R4.0
 ## API 
 
-### getCfg(filepath: string)
+### getCfg(filepath: string,customName: string)
 
-Get probe configuration file and save it to `filepath` location.
+Get probe configuration file and save it to `filepath` location. Complete the argument `customName` if you want to rename the file as you want.
 
 ---
 
