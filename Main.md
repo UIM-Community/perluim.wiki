@@ -1,5 +1,7 @@
 # Main 
 
+The main API is the basis of perluim framework. He let you make direct call to your hub (or to a remote hub if you know the nim addr). Right now the main API only return hubs and robots sub-class.
+
 ## Variables 
 
 | Name | Type | 
