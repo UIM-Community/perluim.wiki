@@ -1,5 +1,9 @@
 # HUB
 
+The hub class is one of the major component of the framework. This class let you made multiple call between controller or hubs probe in a easy way. A lot of methods directly return sub-class (Robots, tunnels, queues etc..). 
+
+If you think something is missing feel free to create an issue or made a pull-request ! 
+
 ## Variables 
 
 | Name | Type |
