@@ -1,5 +1,7 @@
 # Log 
 
+> **API for Logger R4.2+** [Here](https://github.com/fraxken/perluim/wiki/Log-R4.2-API)
+
 Log class is able to reproduce the original nimLog behavior. But my log system it's a lot better if you want a good trace in time (without crossing all logs).
 
 ```perl
