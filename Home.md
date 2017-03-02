@@ -21,19 +21,20 @@ All API are updated for the release R4.0+ !
 - **HUB API =>** [HERE](https://github.com/fraxken/perluim/wiki/hub)
 - **ROBOT API =>** [HERE](https://github.com/fraxken/perluim/wiki/Robot)
 - **ARCHIVE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Archive)
-- **LOG API =>** [HERE](https://github.com/fraxken/perluim/wiki/Log)
+- **LOGGER API =>** [HERE](https://github.com/fraxken/perluim/wiki/Log-R4.2-API)
 - **PROBE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Probe)
 - **FILEREADER API =>** [HERE](https://github.com/fraxken/perluim/wiki/File)
 - **FILEMAP API =>** [HERE](https://github.com/fraxken/perluim/wiki/Filemap-API)
 - **ALARMSMANAGER API =>** [HERE](https://github.com/fraxken/perluim/wiki/Alarmsmanager)
 - **UTILS API =>** [HERE](https://github.com/fraxken/perluim/wiki/Utils)
 - **NIMDATE API =>** [HERE](https://github.com/fraxken/perluim/wiki/Nimdate)
-
-#### Unstable
-
-- **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
 - **ADEJOB API**
 - **DTSRVJOB API**
+
+#### Deprecated
+
+- **UMP API =>** [HERE](https://github.com/fraxken/perluim/wiki/UMP)
+- **LOG API =>** [HERE](https://github.com/fraxken/perluim/wiki/Log)
 
 #### Read-only class
 
