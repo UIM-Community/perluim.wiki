@@ -1,4 +1,6 @@
-# Log R4.2+
+# Logger
+
+> API for perluim release **4.2 or higher**.
 
 Log class is able to reproduce the original nimLog behavior. But my log system it's a lot better if you want a good trace in time (without crossing all logs).
 
