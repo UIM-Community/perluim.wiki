@@ -59,7 +59,22 @@
 
 ## Constructor 
 
-Robot object take a PDS argument. 
+The robot Object take a pds as argument. You can create this PDS by yourself or take one from a nimsoft Request.
+
+```perl
+my $PDS = pdsCreate();
+my ($RC,$NMS_RES) = nimNamedRequest("/DOMAIN/HUBNAME/ROBOTNAME/hub","getrobots",$PDS);
+pdsDelete($PDS);
+
+my @RobotsList = ();
+if($RC == NIME_OK) {
+    my $ROBOTS_PDS = Nimbus::PDS->new($NMS_RES);
+    for( my $count = 0; my $ROBOTNFO = $ROBOTS_PDS->getTable("robotlist",PDS_PDS,$count); $count++) {
+        my $ROBOT = new perluim::robot($ROBOTNFO);
+        push(@RobotsList,$ROBOT);
+    }
+}
+```
 
 ## API
 
