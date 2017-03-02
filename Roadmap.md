@@ -4,10 +4,19 @@ This page is dedicated for all possible features that can be implemented into th
 
 ## Release 4 ( Long term support )
 
-- Finalize the documentation for the release 4.2 
-- Add a graphic map of all methods (cool for new users / developers). 
+#### R4.2 (**ETA Tuesday 07/03/2017**)
 - Refactor log constructor ( not very clear ) for the release 4.2. 
 - Create a perluim package for Nimsoft.
+- Add a subfolder for read-only class ( adejob, dtsrvjob, tunnels, queue ) 
+- Add some missing callback arguments for multiple methods from hub.pm & probe.pm
+
+#### R4.3
+- Add truncate method for log.pm
+- Better constant log mechanism ( with save of current execution in a specific path )
+- Evol alarms.pm to support NAS callbacks.
+
+#### Documentation
+- Add a graphic map of all methods (cool for new users / developers). 
 
 ## Release 5 ( Draft ) 
 
@@ -20,8 +29,4 @@ This page is dedicated for all possible features that can be implemented into th
 - Draft alarmsmanager V2 ( Better regex parsing & native alarm triggering with spooler ). -> Drop Perl SDK support.
 - Find better name for filemap and filereader class. 
 - Draft ump.pm V2 (with better multi-ump support & HTTP call support). 
-- Add a subfolder for read-only class ( adejob, dtsrvjob, tunnels, queue ) 
-- Evol alarms.pm for to support NAS callbacks.
-- Move cleanDirectory from log.pm to utils.pm 
-- Draft log.pm V2 ( Like JAVA SDK, link logger to each class or Object easily ). 
 - Create a dep package with XML::Simple && HTTP libs.
