@@ -25,6 +25,18 @@ elsif($filemap->has("$int_identifier")) {
 
 **Warning:** This is not a complete exemple.
 
+## Constructor 
+
+```perl
+use perluim::filemap; 
+
+my $map = new perluim::filemap("temp.cfg");
+# DO Action here!
+$map->set("hello",{});
+# DO Action here!
+$map->writeToDisk();
+```
+
 ## API
 
 ### has(key: string)
