@@ -9,9 +9,9 @@ This page is dedicated for all possible features that can be implemented into th
 - Create a perluim package for Nimsoft.
 - Add a subfolder for read-only class ( adejob, dtsrvjob, tunnels, queue ) 
 - Add some missing callback arguments for multiple methods from hub.pm & probe.pm
+- Add truncate method for log.pm
 
 #### R4.3
-- Add truncate method for log.pm
 - Better constant log mechanism ( with save of current execution in a specific path )
 - Evol alarms.pm to support NAS callbacks.
 - Add filemap params as properties of filemap class ( `$map->{sub}->{var}` )
@@ -23,6 +23,8 @@ This page is dedicated for all possible features that can be implemented into th
 
 > R5 is actually in draft. I'm training my self on perl advanced practices to bring a new powerfull release.
 
+Found a Preview [Here](https://github.com/fraxken/perluim/wiki/Perluim-5-Preview)
+
 - Continue or remove threadspool class.
 - Bring a better support for local methods (less code, better loadup perf, better API). 
 - Draft a server class (find a way to attach method to a blessed ref). 
@@ -30,4 +32,4 @@ This page is dedicated for all possible features that can be implemented into th
 - Draft alarmsmanager V2 ( Better regex parsing & native alarm triggering with spooler ). -> Drop Perl SDK support.
 - Find better name for filemap and filereader class. 
 - Draft ump.pm V2 (with better multi-ump support & HTTP call support). 
-- Create a dep package with XML::Simple && HTTP libs.
+- Create a dep package with XML::Simple, HTTP and event emitter.
