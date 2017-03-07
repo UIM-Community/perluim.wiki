@@ -4,13 +4,6 @@ This page is dedicated for all possible features that can be implemented into th
 
 ## Release 4 ( Long term support )
 
-#### R4.2 (**ETA Tuesday 07/03/2017**)
-- Refactor log constructor ( not very clear ) for the release 4.2. 
-- Create a perluim package for Nimsoft.
-- Add a subfolder for read-only class ( adejob, dtsrvjob, tunnels, queue ) 
-- Add some missing callback arguments for multiple methods from hub.pm & probe.pm
-- Add truncate method for log.pm
-
 #### R4.3
 - Better constant log mechanism ( with save of current execution in a specific path )
 - Evol alarms.pm to support NAS callbacks.
