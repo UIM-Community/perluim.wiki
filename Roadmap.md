@@ -9,6 +9,9 @@ This page is dedicated for all possible features that can be implemented into th
 - Evol alarms.pm to support NAS callbacks.
 - Add filemap params as properties of filemap class ( `$map->{sub}->{var}` )
 
+#### R4.4
+- Implement a new class to manage CFG with the C Way API.
+
 #### Documentation
 - Add a graphic map of all methods (cool for new users / developers). 
 
