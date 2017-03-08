@@ -57,4 +57,3 @@ my $sd_getinfo = $server->register_callback("get_info",$cb_getinfo,{
 $server->scheduleCallback($sd_getinfo,{ Hour => 3 , Min => 30 }); 
 ```
 
-This is a example ! 
