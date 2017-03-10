@@ -1,8 +1,10 @@
 # Roadmap
 
-This page is dedicated for all possible features that can be implemented into the framework for the LTS release or the current release.
+This page is dedicated for all possible features that can be implemented into the framework.
 
 ## Release 4 ( Long term support )
+
+For release 4 we focus on minor enhancement and bug fixes only.
 
 #### R4.3
 - Better constant log mechanism ( with save of current execution in a specific path )
