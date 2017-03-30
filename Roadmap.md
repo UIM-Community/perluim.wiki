@@ -15,7 +15,8 @@ For release 4 we focus on minor enhancement and bug fixes only.
 - setKey to support optional key and value (useful for deleting a section).
 - Add an auto-loader to main.pm
 
-#### R4.4
+#### R4.4+
+- Add prototype of new Request object to replace nimRequest and nimNamedRequest 
 - Better constant log mechanism ( with save of current execution in a specific path )
 - Evol alarms.pm to support NAS callbacks.
 - Add filemap params as properties of filemap class ( `$map->{sub}->{var}` )
