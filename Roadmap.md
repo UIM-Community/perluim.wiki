@@ -7,12 +7,18 @@ This page is dedicated for all possible features that can be implemented into th
 For release 4 we focus on minor enhancement and bug fixes only.
 
 #### R4.3
+- Implement a new class to manage CFG with the C Way API.
+- New class to manage script arguments (@ARGV). 
+- Add missing callbacks in probe.pm
+- Add job_remove to archive.pm (distsrv callback)
+- Fix bad addr in probe.pm default property.
+- setKey to support optional key and value (useful for deleting a section).
+- Add an auto-loader to main.pm
+
+#### R4.4
 - Better constant log mechanism ( with save of current execution in a specific path )
 - Evol alarms.pm to support NAS callbacks.
 - Add filemap params as properties of filemap class ( `$map->{sub}->{var}` )
-
-#### R4.4
-- Implement a new class to manage CFG with the C Way API.
 
 #### Documentation
 - Add a graphic map of all methods (cool for new users / developers). 
