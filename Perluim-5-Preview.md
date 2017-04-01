@@ -2,23 +2,32 @@
 
 ## New request class
 
+This new request object will bring a better Object oriented method for your OO code. Pre-declare your request and use it any time you want by changing the data (or not ?). 
+
 ```perl
 my $nc = uimRequest({
     probe => "hub",
-    callback => "getrobots",
-    data => { name => "serverName" }
+    callback => "getrobots"
 }); 
-$nc->execute(); 
+$nc->({ 
+   data => { name => "serverName" }
+}); 
 if($nc->{"rc"} == NIME_OK) {
     
 }
 ```
 
-This new method bring new way to setup explicit call with the probe name or the port ( if you put the port that mean we have to call a nimRequest in background). Data can contain a hash table or a PDS object.
+This request is a lot more explicit and bring a better management for API or framework (Like this one). It allow to manage nimRequest and nimNamedRequest very easily into the whole framework.
 
-I'm working on a fallback for timeout properties. 
+```perl
+my $PDS = pdsCreate();
+pdsPUT_PCH("key","value");
+$nc->trace($Logger);
+if( $nc->($PDS) == NIME_OK ) {
 
-It provide a better way to implement local or global request into the core API too. 
+}
+pdsDelete($PDS); 
+```
 
 ## Probe class 
 
