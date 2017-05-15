@@ -39,7 +39,7 @@ use lib "D:/apps/Nimsoft/Perl64/lib/Win32API";
 use Nimbus::API;
 use Nimbus::CFG;
 use Nimbus::PDS;
-use perluim::log;
+use perluim::logger;
 use perluim::main;
 use perluim::utils;
 
@@ -47,8 +47,11 @@ my $time = time();
 my ($Console,$Framework,$Execution_Date);
 
 # Create log file
-$Console = new perluim::log('yourprobe.log',6,0,'yes');
-$Console->print("yourprobe started at $time!",3);
+my $Logger = new perluim::logger({
+    file => "$probeName.log",
+    level => 6
+});
+$Logger->log(3,"$probeName started at $time!");
 $Console->cleanDirectory('output',345600); # Clean directory older than 4 days.
 
 # Read configuration file 
@@ -58,7 +61,7 @@ my $Login               = $CFG->{"setup"}->{"login"};
 my $Password            = $CFG->{"setup"}->{"password"};
 
 # Create framework
-nimLogin("$login","$password") if defined($Login) && defined($Password);
+nimLogin("$Login","$Password") if defined($Login) && defined($Password);
 $Framework      = new perluim::main("$Domain");
 $Execution_Date = perluim::utils::getDate();
 perluim::utils::createDirectory("output/$Execution_Date");
